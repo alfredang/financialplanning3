@@ -10,3 +10,7 @@ Thumbs.db
 .claude/settings.local.json
 __pycache__/
 *.log
+
+# Office documents and lock files (keep assessment docs out of the repo)
+*.docx
+~$*

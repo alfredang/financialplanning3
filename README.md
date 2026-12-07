@@ -6,6 +6,12 @@ A one-page marketing website template for a financial planning firm, built as a 
 
 ![Deploy](https://github.com/alfredang/financialplanning3/actions/workflows/deploy.yml/badge.svg)
 
+## Screenshot
+
+Full-page capture of the live site (hero, testimonials, enquiry form):
+
+![Screenshot of the live site](screenshots/live-site.png)
+
 ## Features
 
 - Sticky header with a mobile hamburger menu (inline nav from 860px up) and scroll-spy highlighting
@@ -28,6 +34,7 @@ A one-page marketing website template for a financial planning firm, built as a 
 ```
 index.html                    # the whole site (styles and script inline)
 .github/workflows/deploy.yml  # GitHub Pages deployment
+screenshots/live-site.png     # README screenshot of the live site
 CLAUDE.md                     # notes for AI-assisted editing
 ```
 
