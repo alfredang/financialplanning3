@@ -1,0 +1,7 @@
+# Note: search engines only read robots.txt at the domain root. On a GitHub Pages
+# project site (/financialplanning3/) this file takes effect once you move to a
+# custom domain. Until then, submit the sitemap in Google Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://alfredang.github.io/financialplanning3/sitemap.xml

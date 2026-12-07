@@ -1,68 +1,184 @@
 <!DOCTYPE html>
 <!--
   =====================================================================
-  ONE-PAGE WEBSITE — FINANCIAL PLANNING FIRM
+  FINANCE PRO AGENCY — ONE-PAGE WEBSITE (v2)
+  Family financial planning · single self-contained file
   =====================================================================
   QUICK EDIT GUIDE (search for "EDIT ME" in this file):
-    1. Business name ......... replace every "[Your Firm Name]" (title, meta, logo, footer)
+    1. Business name ......... "Finance Pro Agency" (find-and-replace across the file)
     2. Colours & fonts ....... CSS ":root" block at the top of <style>
-    3. Form endpoint ......... JS "CONFIG" block at the top of <script> (FORM_ACTION)
-    4. Testimonials .......... look for "PLACEHOLDER TESTIMONIAL" comments
-    5. Trust indicators ...... hero section, "trust-list"
-    6. Contact details ....... footer, <address> block + social links
-    7. SEO / social sharing .. <head>: description, Open Graph, canonical, favicon
+    3. Form endpoints ........ JS "CONFIG" block at the top of <script>
+                               (FORM_ACTION = consultations, LEAD_FORM_ACTION = free guide /
+                               calculator / popup sign-ups, GUIDE_URL = optional PDF link)
+    4. Trust numbers ......... hero section, "stats" (data-target values)
+    5. Testimonials .......... look for "PLACEHOLDER TESTIMONIAL" comments
+    6. FAQ ................... #faq section AND the FAQPage JSON-LD in <head> (keep them identical)
+    7. Contact details ....... footer <address> + JSON-LD (see comment there)
+    8. SEO / social sharing .. <head>: title, description, canonical, Open Graph, JSON-LD
   =====================================================================
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-  <!-- ===== SEO — EDIT ME ===== -->
-  <title>[Your Firm Name] | Financial Planning — Plan today. Prosper tomorrow.</title>
-  <meta name="description" content="Personalised, independent financial planning for professionals and families: retirement, investments, insurance and wealth protection. Book a free consultation." />
-  <meta name="theme-color" content="#0B2545" />
-  <link rel="canonical" href="https://www.example.com/" />
+  <!-- ===== SEO — EDIT ME (update the URL everywhere if you move to a custom domain) ===== -->
+  <title>Finance Pro Agency | Family Financial Planning &amp; Advice</title>
+  <meta name="description" content="Friendly family financial planning: education savings, retirement, insurance and investments. Get a free Family Money Checklist or book a free, no-pressure chat." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="Finance Pro Agency" />
+  <meta name="theme-color" content="#0F766E" />
+  <link rel="canonical" href="https://alfredang.github.io/financialplanning3/" />
+  <link rel="sitemap" type="application/xml" href="https://alfredang.github.io/financialplanning3/sitemap.xml" />
 
-  <!-- Open Graph / social sharing — EDIT ME (use an absolute URL for og:image, 1200x630px) -->
+  <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="[Your Firm Name] — Plan today. Prosper tomorrow." />
-  <meta property="og:description" content="Personalised financial planning for working professionals and families. Book your free consultation." />
-  <meta property="og:url" content="https://www.example.com/" />
-  <meta property="og:image" content="https://www.example.com/og-image.jpg" />
+  <meta property="og:site_name" content="Finance Pro Agency" />
+  <meta property="og:title" content="Finance Pro Agency — Financial planning for happy families" />
+  <meta property="og:description" content="Education savings, retirement, insurance and investments, explained in plain English. Free Family Money Checklist + free consultation." />
+  <meta property="og:url" content="https://alfredang.github.io/financialplanning3/" />
+  <meta property="og:image" content="https://alfredang.github.io/financialplanning3/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Finance Pro Agency — financial planning for happy families" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Finance Pro Agency — Financial planning for happy families" />
+  <meta name="twitter:description" content="Education savings, retirement, insurance and investments, explained in plain English." />
+  <meta name="twitter:image" content="https://alfredang.github.io/financialplanning3/og-image.png" />
 
-  <!-- Favicon placeholder (inline SVG). Replace with your own /favicon.svg or .ico — EDIT ME -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Cpath d='M20 46V18h24v6H27v6h14v6H27v10z' fill='%2313A579'/%3E%3C/svg%3E" />
+  <!-- Favicon (inline SVG house + heart) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230F766E'/%3E%3Cpath d='M14 30 32 15l18 15v19a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z' fill='%23FFF8EE'/%3E%3Cpath d='M32 46s-8-4.6-8-9.6a4.3 4.3 0 0 1 8-2.2 4.3 4.3 0 0 1 8 2.2c0 5-8 9.6-8 9.6z' fill='%23FF7A59'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Playfair Display (headings) + Inter (body) -->
+  <!--
+    Structured data (JSON-LD) — EDIT ME
+    When you have real contact details, add these to the FinancialService object
+    (they must match the footer exactly for local SEO):
+      "telephone": "+65 0000 0000",
+      "email": "hello@yourdomain.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "...", "addressLocality": "...",
+                   "postalCode": "...", "addressCountry": "SG" },
+      "sameAs": ["https://www.linkedin.com/company/...", "https://www.facebook.com/..."]
+    Do NOT add review/rating markup until you publish real, verifiable client reviews.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FinancialService",
+        "@id": "https://alfredang.github.io/financialplanning3/#organization",
+        "name": "Finance Pro Agency",
+        "url": "https://alfredang.github.io/financialplanning3/",
+        "image": "https://alfredang.github.io/financialplanning3/og-image.png",
+        "logo": "https://alfredang.github.io/financialplanning3/og-image.png",
+        "slogan": "Plan today. Prosper tomorrow.",
+        "description": "Friendly, independent financial planning for families: education savings, retirement planning, insurance and protection, investments, and estate and legacy planning.",
+        "knowsAbout": ["Family financial planning", "Education savings", "Retirement planning", "Insurance planning", "Investment planning", "Estate planning"],
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Financial planning services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Family financial planning" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Children's education savings planning" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retirement planning" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Insurance and family protection" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Investment planning" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Estate and legacy planning" } },
+            { "@type": "Offer", "price": "0", "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Free initial financial planning consultation" } }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://alfredang.github.io/financialplanning3/#website",
+        "url": "https://alfredang.github.io/financialplanning3/",
+        "name": "Finance Pro Agency",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://alfredang.github.io/financialplanning3/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://alfredang.github.io/financialplanning3/#webpage",
+        "url": "https://alfredang.github.io/financialplanning3/",
+        "name": "Finance Pro Agency | Family Financial Planning & Advice",
+        "description": "Friendly family financial planning: education savings, retirement, insurance and investments.",
+        "isPartOf": { "@id": "https://alfredang.github.io/financialplanning3/#website" },
+        "about": { "@id": "https://alfredang.github.io/financialplanning3/#organization" },
+        "primaryImageOfPage": "https://alfredang.github.io/financialplanning3/og-image.png",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alfredang.github.io/financialplanning3/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "What does a family financial planner do?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A family financial planner looks at your whole picture (income, savings, insurance, investments and goals like your children's education or retirement) and turns it into one simple plan. We then check in regularly and adjust the plan as your family grows." } },
+          { "@type": "Question", "name": "Is the first consultation really free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your first 30 to 45 minute chat is free and there is no obligation. It is a relaxed conversation about where you are today and where you would like to be." } },
+          { "@type": "Question", "name": "Do I need a lot of money to start financial planning?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not at all. Many families start with a small monthly amount. Planning early, even with modest savings, usually matters more than how much you start with." } },
+          { "@type": "Question", "name": "How much should I save for my child's education?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It depends on your child's age, the type of education you have in mind and how long you have to save. Try our free savings goal calculator for a quick estimate, then book a free chat for a plan tailored to your family." } },
+          { "@type": "Question", "name": "How are you paid?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We always explain how we are paid, and exactly what our advice will cost you, clearly and in writing before you decide to go ahead. No surprises." } },
+          { "@type": "Question", "name": "Can we meet online?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We meet in person or online, whichever suits your family's schedule best, including evenings by arrangement." } },
+          { "@type": "Question", "name": "Is my information kept confidential?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Always. Your details are only used to help with your enquiry and plan. We never sell or share your information." } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Fredoka (rounded, friendly headings) + Nunito (soft, readable body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* =================================================================
        DESIGN TOKENS — EDIT ME
+       Text-safe colours (pass WCAG AA on the light backgrounds) are marked "text OK".
+       The bright tints (coral, sun, mint, pink, sky) are for decoration, illustration
+       and backgrounds only — never small text, never white text on top.
        ================================================================= */
     :root {
-      --navy: #0B2545;          /* primary */
-      --navy-2: #13315C;        /* lighter navy for gradients */
-      --emerald: #13A579;       /* accent (decorative / large text / on navy) */
-      --emerald-dark: #0E7C5A;  /* accessible accent for text & buttons on light backgrounds (WCAG AA) */
-      --bg: #F8F7F3;            /* soft off-white page background */
+      --ink: #1F2A44;           /* headings + body text (text OK) */
+      --muted: #55607A;         /* secondary text (text OK, ~6:1 on cream) */
+      --teal: #0F766E;          /* primary buttons, links (text OK, white text on it OK) */
+      --teal-deep: #0B5E58;     /* primary hover */
+      --coral-dark: #C2410C;    /* eyebrows / small accent text (text OK) */
+
+      --coral: #FF7A59;         /* decoration only */
+      --sun: #FFC845;           /* decoration + yellow buttons with --ink text */
+      --mint: #5EC8B8;          /* decoration only */
+      --pink: #FFB3C7;          /* decoration only */
+      --sky: #9CCBFF;           /* decoration only */
+
+      --bg: #FFF8EE;            /* warm cream page background */
       --surface: #FFFFFF;
-      --text: #1C2733;
-      --muted: #4F5D6B;
-      --border: #E3E1DA;
+      --tint-mint: #E3F5EF;
+      --tint-sun: #FFF1D3;
+      --tint-sky: #EAF3FF;
+      --tint-pink: #FFE9EF;
+      --tint-coral: #FFE6DC;
+      --border: #F0E4D2;
       --error: #B42318;
 
-      --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
-      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-heading: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+      --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
-      --shadow-lg: 0 18px 40px rgba(11, 37, 69, 0.14);
-      --max: 1160px;
+      --radius: 24px;
+      --radius-sm: 14px;
+      --shadow: 0 10px 30px rgba(31, 42, 68, 0.08);
+      --shadow-lg: 0 20px 44px rgba(31, 42, 68, 0.14);
+      --shadow-pop: 0 6px 0 rgba(31, 42, 68, 0.12);
+      --bounce: cubic-bezier(.34, 1.56, .64, 1);
+      --max: 1180px;
       --header-h: 72px;
     }
 
@@ -70,356 +186,578 @@
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.65;
-      color: var(--text);
-      background: var(--bg);
-      -webkit-font-smoothing: antialiased;
+      margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65;
+      color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
     img, svg { max-width: 100%; display: block; }
-    a { color: var(--emerald-dark); }
-    h1, h2, h3 { font-family: var(--font-heading); color: var(--navy); line-height: 1.2; margin: 0 0 .6em; }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.75rem); }
-    h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
-    h3 { font-size: 1.2rem; }
+    a { color: var(--teal); }
+    h1, h2, h3 { font-family: var(--font-heading); color: var(--ink); line-height: 1.15; margin: 0 0 .55em; font-weight: 600; }
+    h1 { font-size: clamp(2.3rem, 7vw, 3.9rem); letter-spacing: -.01em; }
+    h2 { font-size: clamp(1.9rem, 5vw, 2.75rem); }
+    h3 { font-size: 1.25rem; }
     p { margin: 0 0 1em; }
     section[id], footer[id] { scroll-margin-top: var(--header-h); }
 
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
-    .section { padding: 4.5rem 0; }
+    .section { padding: 4.5rem 0; position: relative; }
+    @media (min-width: 860px) { .section { padding: 6rem 0; } }
     .eyebrow {
-      display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--emerald-dark); margin-bottom: .75rem;
+      display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--coral-dark); background: var(--surface); padding: .35rem .85rem;
+      border-radius: 999px; box-shadow: 0 2px 0 rgba(31,42,68,.06); margin-bottom: 1rem;
     }
-    .section-head { text-align: center; max-width: 640px; margin: 0 auto 2.75rem; }
-    .section-head p { color: var(--muted); }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 3rem; }
+    .section-head p { color: var(--muted); font-size: 1.1rem; }
+    .squiggle { position: relative; white-space: nowrap; color: var(--teal); }
+    .squiggle svg { position: absolute; left: 0; right: 0; bottom: -.28em; width: 100%; height: .4em; overflow: visible; }
+    .squiggle path { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1.2s .6s ease forwards; }
 
     .visually-hidden {
       position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
     }
-
-    /* Visible focus states (keyboard users) */
-    :focus-visible { outline: 3px solid var(--emerald); outline-offset: 3px; border-radius: 6px; }
-
-    /* Skip link */
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 8px; }
     .skip-link {
       position: absolute; left: 1rem; top: -100px; z-index: 1000;
-      background: var(--navy); color: #fff; padding: .75rem 1rem; border-radius: 8px; text-decoration: none;
+      background: var(--ink); color: #fff; padding: .75rem 1rem; border-radius: 10px; text-decoration: none;
     }
     .skip-link:focus { top: 1rem; }
+    [hidden] { display: none !important; }
 
     /* ===== Buttons ===== */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-      min-height: 48px; padding: .8rem 1.5rem; border-radius: 999px; border: 2px solid transparent;
-      font: 600 1rem/1 var(--font-body); text-decoration: none; cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      min-height: 52px; padding: .85rem 1.6rem; border-radius: 999px; border: 2.5px solid var(--ink);
+      font: 800 1.02rem/1 var(--font-body); text-decoration: none; cursor: pointer; box-shadow: var(--shadow-pop);
+      transition: transform .25s var(--bounce), box-shadow .25s ease, background-color .2s ease;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-    .btn:active { transform: translateY(0); }
-    .btn-primary { background: var(--emerald-dark); color: #fff; }
-    .btn-primary:hover { background: #0B6A4D; }
-    .btn-secondary { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
-    .btn-secondary:hover { background: rgba(255,255,255,.1); border-color: #fff; }
-    .btn-small { min-height: 42px; padding: .55rem 1.1rem; font-size: .95rem; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 9px 0 rgba(31,42,68,.14); }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(31,42,68,.14); }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-deep); }
+    .btn-sun { background: var(--sun); color: var(--ink); }
+    .btn-sun:hover { background: #FFBE24; }
+    .btn-ghost { background: var(--surface); color: var(--ink); }
+    .btn-small { min-height: 44px; padding: .55rem 1.15rem; font-size: .95rem; }
+    .btn-block { width: 100%; }
+
+    /* ===== Scroll progress ===== */
+    .progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 200; transform-origin: 0 50%; transform: scaleX(0);
+      background: linear-gradient(90deg, var(--mint), var(--sun), var(--coral));
+    }
 
     /* ===== Header / navigation ===== */
     .site-header {
       position: sticky; top: 0; z-index: 100; height: var(--header-h);
-      background: rgba(248, 247, 243, .92);
-      backdrop-filter: saturate(180%) blur(10px); -webkit-backdrop-filter: saturate(180%) blur(10px);
-      border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s;
+      background: rgba(255, 248, 238, .9);
+      backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 2px solid transparent; transition: border-color .2s, box-shadow .2s;
     }
-    .site-header.scrolled { border-color: var(--border); box-shadow: 0 4px 18px rgba(11,37,69,.06); }
+    .site-header.scrolled { border-color: var(--border); box-shadow: 0 6px 20px rgba(31,42,68,.06); }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; }
-    .logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--navy); }
-    .logo-mark { width: 36px; height: 36px; flex: none; }
-    .logo-text { font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; }
+    .logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
+    .logo-mark { width: 42px; height: 42px; flex: none; transition: transform .4s var(--bounce); }
+    .logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
+    .logo-text { font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; line-height: 1; }
+    .logo-text small { display: block; font: 700 .68rem/1.4 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
     .nav-toggle {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px; border: 0; background: transparent; color: var(--navy); cursor: pointer; border-radius: 10px;
+      width: 48px; height: 48px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink);
+      cursor: pointer; border-radius: 14px; box-shadow: 0 3px 0 rgba(31,42,68,.12);
     }
-    .nav-toggle svg { width: 26px; height: 26px; }
+    .nav-toggle svg { width: 24px; height: 24px; }
     .nav-toggle .icon-close { display: none; }
     .nav-toggle[aria-expanded="true"] .icon-open { display: none; }
     .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
 
     .nav-menu {
-      position: absolute; top: var(--header-h); left: 0; right: 0;
-      background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
-      padding: 1rem 1.25rem 1.5rem; display: none;
+      position: absolute; top: var(--header-h); left: .75rem; right: .75rem;
+      background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+      padding: 1rem 1rem 1.25rem; display: none; transform-origin: top center;
     }
-    .nav-menu.open { display: block; }
-    .nav-menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; }
+    .nav-menu.open { display: block; animation: pop-in .35s var(--bounce); }
+    .nav-menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .2rem; }
     .nav-link {
-      display: block; padding: .75rem .5rem; text-decoration: none; color: var(--navy); font-weight: 500; border-radius: 8px;
+      display: block; padding: .8rem .9rem; text-decoration: none; color: var(--ink); font-weight: 700; border-radius: 12px;
+      transition: background-color .2s, color .2s;
     }
-    .nav-link:hover { background: rgba(11,37,69,.05); }
-    .nav-link.active { color: var(--emerald-dark); }
+    .nav-link:hover { background: var(--tint-mint); }
+    .nav-link.active { color: var(--teal); background: var(--tint-mint); }
     .nav-menu .btn { margin-top: .75rem; width: 100%; }
 
-    @media (min-width: 860px) {
+    @media (min-width: 1024px) {
       .nav-toggle { display: none; }
       .nav-menu {
-        position: static; display: flex !important; align-items: center; gap: 1.5rem;
-        padding: 0; background: none; border: 0; box-shadow: none;
+        position: static; display: flex !important; align-items: center; gap: 1rem;
+        padding: 0; background: none; border: 0; box-shadow: none; animation: none !important;
       }
-      .nav-menu ul { flex-direction: row; gap: .25rem; }
-      .nav-link { padding: .5rem .8rem; position: relative; }
-      .nav-link.active::after {
-        content: ""; position: absolute; left: .8rem; right: .8rem; bottom: .15rem; height: 2px; background: var(--emerald);
-      }
+      .nav-menu ul { flex-direction: row; gap: .15rem; }
+      .nav-link { padding: .55rem .85rem; border-radius: 999px; }
       .nav-menu .btn { margin-top: 0; width: auto; }
     }
 
     /* ===== Hero ===== */
-    .hero {
-      position: relative; overflow: hidden; color: #E7EDF5;
-      background:
-        radial-gradient(1200px 600px at 85% -10%, rgba(19,165,121,.28), transparent 60%),
-        linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
-      padding: 4.5rem 0 0;
+    .hero { position: relative; overflow: hidden; padding: 2.5rem 0 0; }
+    .hero-blob {
+      position: absolute; border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; filter: blur(2px); z-index: -1;
+      animation: morph 14s ease-in-out infinite alternate;
     }
-    .hero-shapes { position: absolute; inset: 0; pointer-events: none; }
-    .hero-shapes svg { position: absolute; }
-    .hero-shapes .s1 { right: -120px; top: -80px; width: 460px; opacity: .5; }
-    .hero-shapes .s2 { left: -140px; bottom: 120px; width: 360px; opacity: .35; }
-    .hero-inner { position: relative; max-width: 760px; }
-    .hero h1 { color: #fff; }
-    .hero h1 em { font-style: normal; color: var(--emerald); }
-    .hero .tagline { color: var(--emerald); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; margin-bottom: 1rem; }
-    .hero .lead { font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: #D3DDE9; max-width: 620px; margin-bottom: 2rem; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: .85rem; margin-bottom: 2.75rem; }
+    .hero-blob.b1 { width: 420px; height: 420px; background: var(--tint-mint); top: -120px; right: -120px; }
+    .hero-blob.b2 { width: 300px; height: 300px; background: var(--tint-pink); bottom: 60px; left: -140px; animation-delay: -5s; }
+    .hero-grid { display: grid; gap: 2rem; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 3rem; } .hero { padding-top: 3.5rem; } }
+    .hero-copy .lead { font-size: clamp(1.08rem, 2.4vw, 1.25rem); color: var(--muted); max-width: 580px; margin-bottom: 1.75rem; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: .9rem; margin-bottom: 2rem; }
     .hero-ctas .btn { flex: 1 1 220px; }
     @media (min-width: 560px) { .hero-ctas .btn { flex: 0 0 auto; } }
+    .hero-note { display: flex; align-items: center; gap: .5rem; font-size: .95rem; color: var(--muted); font-weight: 600; margin: -1rem 0 2rem; }
+    .hero-note svg { width: 18px; height: 18px; color: var(--teal); flex: none; }
 
-    .trust-list {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; grid-template-columns: 1fr; gap: .9rem;
+    .stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; max-width: 560px; }
+    .stats li {
+      background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; padding: .8rem .6rem; text-align: center;
+      box-shadow: var(--shadow-pop);
     }
-    .trust-list li { display: flex; align-items: center; gap: .75rem; color: #fff; font-weight: 500; }
-    .trust-icon {
-      width: 40px; height: 40px; flex: none; border-radius: 50%;
-      display: grid; place-items: center; background: rgba(19,165,121,.18); color: var(--emerald);
-    }
-    .trust-icon svg { width: 20px; height: 20px; }
-    @media (min-width: 640px) { .trust-list { grid-template-columns: repeat(3, auto); justify-content: start; gap: 2rem; } }
+    .stats strong { display: block; font: 700 clamp(1.4rem, 4vw, 1.9rem)/1.1 var(--font-heading); color: var(--teal); }
+    .stats li > span { font-size: .85rem; font-weight: 700; color: var(--muted); line-height: 1.3; display: block; }
 
-    /* Optional hero image placeholder (see commented <img> in the hero markup) */
-    .hero-image { border-radius: var(--radius); margin-top: 2rem; }
+    .hero-art { position: relative; max-width: 520px; margin: 0 auto; width: 100%; }
+    .hero-art svg { width: 100%; height: auto; overflow: visible; }
+    .bubble {
+      position: absolute; background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: .55rem .85rem;
+      font-weight: 800; font-size: .88rem; box-shadow: var(--shadow-pop); display: flex; align-items: center; gap: .45rem;
+      animation: float 5s ease-in-out infinite;
+    }
+    .bubble i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; flex: none; }
+    .bubble i svg { width: 15px; height: 15px; }
+    .bubble.q1 { top: 6%; left: 0; } .bubble.q1 i { background: var(--tint-mint); color: var(--teal); }
+    .bubble.q2 { bottom: 16%; right: -2%; animation-delay: -2.5s; } .bubble.q2 i { background: var(--tint-coral); color: var(--coral-dark); }
+    @media (max-width: 420px) { .bubble { font-size: .78rem; padding: .45rem .65rem; } }
 
-    /* "How we help" strip — sits on a light panel overlapping the hero bottom */
-    .help { position: relative; margin-top: 3.5rem; padding-bottom: 0; }
-    .help-panel {
-      background: var(--surface); color: var(--text); border-radius: var(--radius) var(--radius) 0 0;
-      padding: 2.5rem 1.25rem 3rem; box-shadow: var(--shadow);
+    /* SVG illustration animation hooks */
+    .a-float { animation: float 4.5s ease-in-out infinite; transform-box: fill-box; }
+    .a-float.d2 { animation-delay: -1.5s; } .a-float.d3 { animation-delay: -3s; }
+    .a-cloud { animation: drift 18s ease-in-out infinite alternate; }
+    .a-cloud.d2 { animation-duration: 24s; animation-delay: -6s; }
+    .a-spin { animation: spin 22s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .a-grow { animation: grow 1.2s .4s var(--bounce) both; transform-box: fill-box; transform-origin: 50% 100%; }
+    .a-drop { animation: coin-drop 2.8s ease-in infinite; transform-box: fill-box; }
+    .a-wave { animation: wave 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+    .a-blink { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+
+    /* Wavy section dividers */
+    .wave { display: block; width: 100%; height: 60px; }
+    @media (min-width: 860px) { .wave { height: 90px; } }
+
+    /* ===== Marquee ribbon ===== */
+    .ribbon { background: var(--ink); color: #fff; overflow: hidden; padding: .9rem 0; transform: rotate(-1.2deg); margin: 1.5rem -10px 0; }
+    .ribbon-track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
+    .ribbon:hover .ribbon-track { animation-play-state: paused; }
+    .ribbon ul { list-style: none; display: flex; margin: 0; padding: 0; }
+    .ribbon li { display: flex; align-items: center; gap: 1rem; padding: 0 1rem; font: 600 1.15rem/1 var(--font-heading); white-space: nowrap; }
+    .ribbon li::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--sun); margin-left: 1rem; }
+    .ribbon li:nth-child(3n+2)::after { background: var(--coral); }
+    .ribbon li:nth-child(3n)::after { background: var(--mint); }
+
+    /* ===== Services ===== */
+    .services { background: var(--surface); }
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 620px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .card-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+    .s-card {
+      position: relative; background: var(--bg); border: 2px solid var(--ink); border-radius: var(--radius);
+      padding: 1.75rem 1.5rem 1.5rem; box-shadow: var(--shadow-pop);
+      transition: transform .35s var(--bounce), box-shadow .3s ease;
     }
-    .help-panel h2 { text-align: center; }
-    .help-panel > p { text-align: center; color: var(--muted); max-width: 600px; margin: 0 auto 2rem; }
-    .help-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-    @media (min-width: 600px) { .help-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1000px) { .help-grid { grid-template-columns: repeat(4, 1fr); } .help-panel { padding: 3rem 2.5rem 3.5rem; } }
-    .help-card {
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; background: var(--bg);
-      transition: transform .25s ease, box-shadow .25s ease;
+    .s-card:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 14px 0 rgba(31,42,68,.1); }
+    .s-card:nth-child(even):hover { transform: translateY(-6px) rotate(.6deg); }
+    .s-icon {
+      width: 64px; height: 64px; border-radius: 22px; display: grid; place-items: center; margin-bottom: 1.1rem;
+      background: var(--tint, var(--tint-mint)); color: var(--ink); border: 2px solid var(--ink);
+      transition: transform .45s var(--bounce);
     }
-    .help-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .help-card .icon {
-      width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
-      background: rgba(19,165,121,.12); color: var(--emerald-dark); margin-bottom: 1rem;
+    .s-card:hover .s-icon { transform: rotate(-10deg) scale(1.08); }
+    .s-icon svg { width: 30px; height: 30px; }
+    .s-card p { color: var(--muted); margin: 0; }
+    .s-card .tag {
+      position: absolute; top: 1.25rem; right: 1.25rem; font-size: .75rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .06em; background: var(--sun); border: 2px solid var(--ink); border-radius: 999px; padding: .2rem .6rem;
     }
-    .help-card .icon svg { width: 24px; height: 24px; }
-    .help-card p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+    /* ===== How it works ===== */
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; position: relative; counter-reset: step; }
+    @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+    .step { text-align: center; position: relative; z-index: 1; padding: 0 .5rem; }
+    .step-badge {
+      width: 112px; height: 112px; margin: 0 auto 1.25rem; border-radius: 50%; display: grid; place-items: center; position: relative;
+      background: var(--tint, var(--tint-sun)); border: 2.5px solid var(--ink); box-shadow: var(--shadow-pop);
+    }
+    .step-badge svg { width: 46px; height: 46px; }
+    .step-badge::after {
+      counter-increment: step; content: counter(step); position: absolute; top: -6px; right: -6px;
+      width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff; border: 2.5px solid var(--ink);
+      display: grid; place-items: center; font: 700 1.1rem/1 var(--font-heading);
+    }
+    .step p { color: var(--muted); max-width: 320px; margin: 0 auto; }
+    .steps-path { display: none; }
+    @media (min-width: 860px) {
+      .steps-path { display: block; position: absolute; top: 40px; left: 16%; right: 16%; width: 68%; height: 60px; z-index: 0; }
+      .steps-path path { stroke-dasharray: 10 12; }
+      .steps-path.visible path { animation: dash-move 1.6s linear infinite; }
+    }
+    .center-cta { text-align: center; margin-top: 3rem; }
+
+    /* ===== Calculator (lead magnet #1) ===== */
+    .calc-section { background: var(--tint-mint); }
+    .calc-grid { display: grid; gap: 1.5rem; align-items: start; }
+    @media (min-width: 900px) { .calc-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+    .panel {
+      background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); padding: 1.5rem 1.25rem;
+      box-shadow: var(--shadow-pop);
+    }
+    @media (min-width: 600px) { .panel { padding: 2rem; } }
+    .panel h3 { display: flex; align-items: center; gap: .6rem; }
+    .panel h3 svg { width: 26px; height: 26px; color: var(--teal); }
+    .range-row { display: flex; align-items: center; gap: 1rem; }
+    .range-row input[type="range"] { flex: 1; min-height: 44px; border: 0; padding: 0; background: none; accent-color: var(--teal); }
+    .range-row output { min-width: 5.5em; text-align: right; font-weight: 800; color: var(--teal); }
+    .input-prefix { position: relative; }
+    .input-prefix span { position: absolute; left: .95rem; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--muted); pointer-events: none; }
+    .input-prefix input { padding-left: 2rem !important; }
+
+    .result-card { background: var(--ink); color: #E9EDF7; border-color: var(--ink); }
+    .result-card h3 { color: #fff; }
+    .result-card h3 svg { color: var(--sun); }
+    .result-amount { font: 700 clamp(2.6rem, 8vw, 3.6rem)/1 var(--font-heading); color: var(--sun); margin: .25rem 0 .2rem; }
+    .result-amount small { font-size: .4em; color: #E9EDF7; font-family: var(--font-body); font-weight: 700; }
+    .result-sentence { color: #D6DCEB; min-height: 3.2em; }
+    .bar { height: 22px; border-radius: 999px; background: var(--sun); overflow: hidden; border: 2px solid #fff; margin: 1.25rem 0 .75rem; }
+    .bar-fill { height: 100%; background: var(--mint); transform-origin: 0 50%; transform: scaleX(.6); transition: transform .7s var(--bounce); }
+    .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .92rem; }
+    .legend span { display: inline-flex; align-items: center; gap: .45rem; }
+    .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+    .legend strong { color: #fff; }
+    .calc-note { font-size: .8rem; color: #B8C1D6; margin: 1rem 0 0; }
+    .mini-lead { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px dashed rgba(255,255,255,.2); }
+    .mini-lead p.label-lead { font-weight: 800; color: #fff; margin-bottom: .75rem; }
+    .result-card .field label { color: #fff; }
+    .result-card .consent label { color: #D6DCEB; }
+    .result-card .error-msg { color: #FFB4A8; }
+    .result-card .form-success h4 { color: #fff; }
+
+    /* ===== Free guide (lead magnet #2) ===== */
+    .guide-section { background: var(--tint-sun); overflow: hidden; }
+    .guide-grid { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 960px) { .guide-grid { grid-template-columns: .9fr 1.1fr; gap: 4rem; } }
+    .book-wrap { perspective: 1200px; display: grid; place-items: center; padding: 1rem 0 2rem; position: relative; }
+    .book {
+      width: min(280px, 72vw); aspect-ratio: 3 / 4; border-radius: 10px 22px 22px 10px; position: relative;
+      background: linear-gradient(160deg, var(--teal) 0%, #13968B 100%); color: #fff; border: 3px solid var(--ink);
+      box-shadow: 18px 22px 0 rgba(31,42,68,.16); transform: rotateY(-16deg) rotateZ(-2deg);
+      padding: 1.6rem 1.4rem; display: flex; flex-direction: column; animation: book-float 6s ease-in-out infinite;
+    }
+    .book::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 3px; background: rgba(255,255,255,.25); }
+    .book .b-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); }
+    .book .b-title { font: 700 1.6rem/1.1 var(--font-heading); margin: .5rem 2.2rem .5rem 0; color: #fff; }
+    .book .b-sub { font-size: .9rem; opacity: .92; }
+    .book .b-art { margin-top: auto; align-self: center; width: 70%; }
+    .book .b-badge {
+      position: absolute; top: -18px; right: -22px; width: 84px; height: 84px; border-radius: 50%; background: var(--sun); color: var(--ink);
+      border: 3px solid var(--ink); display: grid; place-items: center; text-align: center; font: 700 1.05rem/1 var(--font-heading);
+      transform: rotate(12deg); animation: wobble 3s ease-in-out infinite;
+    }
+    .inside { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .7rem; }
+    .inside li { display: flex; gap: .75rem; align-items: flex-start; font-weight: 600; }
+    .inside li i {
+      width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink);
+      display: grid; place-items: center; font-style: normal; margin-top: 1px;
+    }
+    .inside li i svg { width: 15px; height: 15px; color: var(--teal); }
+    .proof { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.5rem; font-weight: 700; color: var(--muted); font-size: .95rem; }
+    .faces { display: flex; }
+    .faces span {
+      width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--tint-sun); margin-left: -10px; display: grid; place-items: center;
+      font: 700 .78rem/1 var(--font-heading); color: var(--ink);
+    }
+    .faces span:first-child { margin-left: 0; }
 
     /* ===== Testimonials ===== */
     .testimonials { background: var(--surface); }
     .t-track {
       display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding: .5rem .25rem 1.25rem; margin: 0 -.25rem; list-style: none;
-      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      padding: .75rem .25rem 1.5rem; margin: 0 -.25rem; list-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .t-track::-webkit-scrollbar { display: none; }
     .t-card {
-      flex: 0 0 86%; scroll-snap-align: center;
-      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1.75rem; display: flex; flex-direction: column; margin: 0;
+      flex: 0 0 86%; scroll-snap-align: center; position: relative;
+      background: var(--tint, var(--bg)); border: 2px solid var(--ink); border-radius: var(--radius);
+      padding: 2rem 1.6rem 1.6rem; display: flex; flex-direction: column; margin: 0; box-shadow: var(--shadow-pop);
     }
-    .stars { display: flex; gap: 2px; color: #E0A526; margin-bottom: 1rem; }
+    .t-card::before {
+      content: "\201C"; position: absolute; top: -.35em; left: 1rem; font: 700 5rem/1 var(--font-heading); color: var(--coral);
+    }
+    .stars { display: flex; gap: 2px; color: #E0A526; margin-bottom: .85rem; }
     .stars svg { width: 20px; height: 20px; }
-    .t-card blockquote { margin: 0 0 1.5rem; font-size: 1.05rem; color: var(--text); flex: 1; }
-    .t-card blockquote p::before { content: "\201C"; }
-    .t-card blockquote p::after { content: "\201D"; }
+    .t-card blockquote { margin: 0 0 1.5rem; font-size: 1.05rem; color: var(--ink); flex: 1; }
     .t-person { display: flex; align-items: center; gap: .85rem; }
     .avatar {
-      width: 48px; height: 48px; flex: none; border-radius: 50%;
-      display: grid; place-items: center; background: var(--navy); color: #fff;
-      font-weight: 600; letter-spacing: .03em;
+      width: 52px; height: 52px; flex: none; border-radius: 50%; border: 2px solid var(--ink);
+      display: grid; place-items: center; background: var(--av, var(--sun)); color: var(--ink); font: 700 1rem/1 var(--font-heading);
     }
-    .t-name { font-weight: 600; color: var(--navy); display: block; font-style: normal; }
+    .t-name { font-weight: 800; color: var(--ink); display: block; font-style: normal; }
     .t-role { font-size: .9rem; color: var(--muted); }
-    .t-dots { display: flex; justify-content: center; gap: .5rem; }
+    .t-controls { display: flex; justify-content: center; align-items: center; gap: .75rem; }
+    .t-arrow {
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); cursor: pointer;
+      display: grid; place-items: center; color: var(--ink); box-shadow: 0 3px 0 rgba(31,42,68,.12);
+    }
+    .t-arrow svg { width: 20px; height: 20px; }
+    .t-dots { display: flex; gap: .25rem; }
     .t-dot {
-      width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
-      background: #C9CED6; transition: background .2s, transform .2s;
+      width: 28px; height: 28px; border: 0; padding: 0; cursor: pointer; background: none; display: grid; place-items: center;
     }
-    .t-dot[aria-current="true"] { background: var(--emerald-dark); transform: scale(1.2); }
+    .t-dot::before { content: ""; width: 12px; height: 12px; border-radius: 999px; background: #D5CDBF; transition: width .3s var(--bounce), background .2s; }
+    .t-dot[aria-current="true"]::before { background: var(--teal); width: 24px; }
     .placeholder-note { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 1.5rem; }
-
     @media (min-width: 860px) {
-      .t-track { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; gap: 1.5rem; padding: 0; margin: 0; }
-      .t-card { transition: transform .25s ease, box-shadow .25s ease; }
-      .t-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-      .t-dots { display: none; }
+      .t-track { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; gap: 1.5rem; padding: 1rem 0 0; margin: 0; }
+      .t-card { transition: transform .35s var(--bounce); }
+      .t-card:nth-child(1) { transform: rotate(-1.2deg); } .t-card:nth-child(3) { transform: rotate(1.2deg); }
+      .t-card:hover { transform: translateY(-6px) rotate(0); }
+      .t-controls { display: none; }
     }
+
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: .9rem; }
+    .faq-item {
+      background: var(--surface); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 0 4px 0 rgba(31,42,68,.08);
+      transition: box-shadow .2s;
+    }
+    .faq-item[open] { box-shadow: 0 6px 0 rgba(31,42,68,.12); }
+    .faq-item summary {
+      list-style: none; cursor: pointer; padding: 1.1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      font: 600 1.1rem/1.35 var(--font-heading); min-height: 56px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary h3 { font-size: inherit; margin: 0; font-weight: inherit; }
+    .faq-icon {
+      width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--tint-mint); border: 2px solid var(--ink);
+      display: grid; place-items: center; transition: transform .35s var(--bounce), background .2s;
+    }
+    .faq-icon svg { width: 16px; height: 16px; }
+    .faq-item[open] .faq-icon { transform: rotate(45deg); background: var(--sun); }
+    .faq-answer { padding: 0 1.25rem 1.2rem; color: var(--muted); }
+    .faq-answer p { margin: 0; }
+    .faq-item[open] .faq-answer { animation: fade-down .35s ease; }
 
     /* ===== Enquiry form ===== */
+    .enquiry { background: var(--tint-sky); }
     .enquiry-grid { display: grid; gap: 2.5rem; align-items: start; }
     @media (min-width: 960px) { .enquiry-grid { grid-template-columns: 5fr 7fr; gap: 4rem; } }
     .enquiry-intro .section-head { text-align: left; margin: 0 0 1.5rem; }
-    .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; }
-    .checklist li { display: flex; gap: .7rem; align-items: flex-start; }
-    .checklist svg { width: 22px; height: 22px; color: var(--emerald-dark); flex: none; margin-top: 2px; }
-
-    .form-card {
-      background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
-      padding: 1.75rem 1.25rem; border: 1px solid var(--border);
+    .checklist { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .85rem; }
+    .checklist li { display: flex; gap: .7rem; align-items: center; font-weight: 700; }
+    .checklist i {
+      width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink);
+      display: grid; place-items: center; font-style: normal;
     }
-    @media (min-width: 600px) { .form-card { padding: 2.5rem; } }
+    .checklist svg { width: 16px; height: 16px; color: var(--teal); }
+    .adviser {
+      display: flex; gap: 1rem; align-items: center; background: var(--surface); border: 2px solid var(--ink); border-radius: 20px;
+      padding: 1rem 1.1rem; box-shadow: var(--shadow-pop);
+    }
+    .adviser svg { width: 64px; height: 64px; flex: none; }
+    .adviser p { margin: 0; font-size: .95rem; color: var(--muted); }
+    .adviser strong { color: var(--ink); display: block; font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; }
+
     .form-grid { display: grid; gap: 1.15rem; }
-    @media (min-width: 600px) { .form-grid { grid-template-columns: 1fr 1fr; } .span-2 { grid-column: span 2; } }
-    .field label { display: block; font-weight: 600; font-size: .95rem; color: var(--navy); margin-bottom: .4rem; }
+    @media (min-width: 600px) { .form-grid.two { grid-template-columns: 1fr 1fr; } .span-2 { grid-column: 1 / -1; } }
+    .field label { display: block; font-weight: 800; font-size: .95rem; color: var(--ink); margin-bottom: .4rem; }
     .field .req { color: var(--error); }
-    .field .optional { font-weight: 400; color: var(--muted); font-size: .85rem; }
+    .field .optional { font-weight: 600; color: var(--muted); font-size: .85rem; }
     .field input, .field select, .field textarea {
-      width: 100%; font: inherit; color: var(--text); background: #fff;
-      border: 1.5px solid #C5CBD3; border-radius: 10px; padding: .75rem .9rem; min-height: 48px;
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: #fff;
+      border: 2px solid #C9C2B6; border-radius: 14px; padding: .75rem .95rem; min-height: 50px;
       transition: border-color .2s, box-shadow .2s;
     }
-    .field textarea { min-height: 130px; resize: vertical; }
+    .field textarea { min-height: 120px; resize: vertical; }
     .field select {
       appearance: none; -webkit-appearance: none; padding-right: 2.5rem;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2545' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right .8rem center; background-size: 18px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F2A44' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right .85rem center; background-size: 18px;
     }
     .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none; border-color: var(--emerald-dark); box-shadow: 0 0 0 4px rgba(19,165,121,.2);
+      outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(15,118,110,.2);
     }
     .field [aria-invalid="true"] { border-color: var(--error); }
     .field [aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(180,35,24,.15); }
-    .error-msg { display: block; min-height: 0; color: var(--error); font-size: .88rem; margin-top: .35rem; }
+    .error-msg { display: block; color: var(--error); font-size: .88rem; font-weight: 700; margin-top: .35rem; }
     .error-msg:empty { display: none; }
-
     .consent { display: flex; gap: .75rem; align-items: flex-start; }
-    .consent input { width: 22px; height: 22px; min-height: 0; margin: 2px 0 0; flex: none; accent-color: var(--emerald-dark); }
-    .consent label { font-weight: 400; color: var(--text); font-size: .93rem; margin: 0; }
-
-    /* Honeypot: hidden from humans, visible to naive bots */
+    .consent input { width: 22px; height: 22px; min-height: 0; margin: 2px 0 0; flex: none; accent-color: var(--teal); }
+    .consent label { font-weight: 600; color: var(--ink); font-size: .92rem; margin: 0; }
     .hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
-
-    .form-actions { margin-top: .5rem; }
-    .form-actions .btn { width: 100%; }
     .form-note { font-size: .85rem; color: var(--muted); margin: .85rem 0 0; text-align: center; }
+    .result-card .form-note { color: #B8C1D6; }
 
     .spinner {
       width: 18px; height: 18px; border-radius: 50%; display: none;
-      border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .8s linear infinite;
+      border: 2.5px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite;
     }
     .btn.loading { pointer-events: none; opacity: .9; }
     .btn.loading .spinner { display: inline-block; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
     .form-alert {
-      border-radius: 10px; padding: .9rem 1rem; margin-bottom: 1.25rem; font-size: .95rem;
-      background: #FDECEA; color: var(--error); border: 1px solid #F5C2BC;
+      border-radius: 12px; padding: .9rem 1rem; margin-bottom: 1.25rem; font-size: .95rem; font-weight: 700;
+      background: #FDECEA; color: var(--error); border: 2px solid #F5C2BC;
     }
-    .form-success { text-align: center; padding: 1.5rem .5rem; }
-    .form-success .tick {
-      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 1rem; display: grid; place-items: center;
-      background: rgba(19,165,121,.14); color: var(--emerald-dark);
+    .form-success { text-align: center; padding: 1.25rem .5rem; }
+    .form-success:focus { outline: none; }
+    .tick {
+      width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 1rem; display: grid; place-items: center;
+      background: var(--sun); color: var(--ink); border: 2.5px solid var(--ink); animation: pop-in .6s var(--bounce);
     }
-    .form-success .tick svg { width: 32px; height: 32px; }
-    [hidden] { display: none !important; }
+    .tick svg { width: 36px; height: 36px; }
+    .form-success h3, .form-success h4 { font-family: var(--font-heading); font-weight: 600; font-size: 1.35rem; margin: 0 0 .5rem; }
+    .form-success .btn { margin-top: .75rem; }
+
+    /* ===== Popup (exit-intent, desktop only) ===== */
+    .popup {
+      border: 3px solid var(--ink); border-radius: 28px; padding: 0; width: min(460px, calc(100% - 2rem));
+      background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: visible;
+    }
+    .popup[open] { animation: pop-in .45s var(--bounce); }
+    .popup::backdrop { background: rgba(31,42,68,.55); backdrop-filter: blur(3px); }
+    .popup-inner { padding: 2.25rem 1.75rem 1.75rem; text-align: center; position: relative; }
+    .popup-art { width: 120px; margin: -5rem auto .5rem; }
+    .popup h2 { font-size: 1.75rem; }
+    .popup p { color: var(--muted); }
+    .popup .form-grid { text-align: left; }
+    .popup-close {
+      position: absolute; top: .75rem; right: .75rem; width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--ink); background: var(--surface); cursor: pointer; display: grid; place-items: center; color: var(--ink);
+    }
+    .popup-close svg { width: 18px; height: 18px; }
+    .popup-skip { background: none; border: 0; color: var(--muted); font: 700 .9rem var(--font-body); text-decoration: underline; cursor: pointer; margin-top: .75rem; min-height: 44px; }
+
+    /* ===== Sticky mobile CTA bar ===== */
+    .mobile-cta {
+      position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 90;
+      display: flex; gap: .6rem; padding: .6rem; background: var(--surface); border: 2px solid var(--ink); border-radius: 999px;
+      box-shadow: var(--shadow-lg); transform: translateY(160%); visibility: hidden;
+      transition: transform .45s var(--bounce), visibility 0s .45s;
+    }
+    .mobile-cta.show { transform: none; visibility: visible; transition: transform .45s var(--bounce), visibility 0s; }
+    .mobile-cta .btn { flex: 1; min-height: 46px; padding: .5rem .75rem; font-size: .92rem; box-shadow: none; }
+    @media (min-width: 860px) { .mobile-cta { display: none; } }
 
     /* ===== Footer ===== */
-    .site-footer { background: var(--navy); color: #C8D3E0; padding: 4rem 0 2rem; font-size: .95rem; }
-    .site-footer a { color: #E7EDF5; text-decoration: none; }
-    .site-footer a:hover { color: var(--emerald); text-decoration: underline; }
+    .site-footer { background: var(--ink); color: #D6DCEB; padding: 4rem 0 2rem; font-size: .98rem; position: relative; }
+    @media (max-width: 859px) { .site-footer { padding-bottom: 7rem; } }
+    .site-footer a { color: #fff; text-decoration: none; }
+    .site-footer a:hover { color: var(--sun); text-decoration: underline; }
     .footer-grid { display: grid; gap: 2.5rem; }
-    @media (min-width: 700px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1.3fr; } }
+    @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1.3fr; } }
     .site-footer .logo { color: #fff; margin-bottom: 1rem; }
+    .site-footer .logo-text small { color: #B8C1D6; }
     .site-footer h2 {
-      font-family: var(--font-body); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
-      color: #fff; margin-bottom: 1rem;
+      font-family: var(--font-body); font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); margin-bottom: 1rem;
     }
     .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
-    .site-footer address { font-style: normal; display: grid; gap: .55rem; }
+    .site-footer address { font-style: normal; display: grid; gap: .7rem; }
     .contact-row { display: flex; gap: .6rem; align-items: flex-start; }
-    .contact-row svg { width: 18px; height: 18px; flex: none; margin-top: 4px; color: var(--emerald); }
+    .contact-row svg { width: 18px; height: 18px; flex: none; margin-top: 4px; color: var(--mint); }
     .socials { display: flex; gap: .75rem; margin-top: 1.25rem; }
     .socials a {
-      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
-      background: rgba(255,255,255,.08); transition: background .2s, transform .2s;
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255,255,255,.1); transition: background .2s, transform .3s var(--bounce);
     }
-    .socials a:hover { background: var(--emerald-dark); transform: translateY(-2px); text-decoration: none; }
+    .socials a:hover { background: var(--teal); transform: translateY(-3px) rotate(-6deg); text-decoration: none; }
     .socials svg { width: 20px; height: 20px; fill: #fff; }
-    .disclaimer {
-      margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,.12);
-      font-size: .85rem; color: #AEBCCD;
-    }
+    .disclaimer { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,.14); font-size: .86rem; color: #B8C1D6; }
     .footer-bottom {
       display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: space-between; align-items: center;
-      margin-top: 1.25rem; font-size: .85rem; color: #AEBCCD;
+      margin-top: 1.25rem; font-size: .86rem; color: #B8C1D6;
     }
     .footer-bottom ul { list-style: none; display: flex; gap: 1.25rem; padding: 0; margin: 0; }
 
-    /* ===== Scroll-reveal ===== */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    /* ===== Scroll-reveal (staggered with style="--d:N") ===== */
+    .reveal {
+      opacity: 0; transform: translateY(30px) scale(.97);
+      transition: opacity .6s ease calc(var(--d, 0) * 110ms), transform .8s var(--bounce) calc(var(--d, 0) * 110ms);
+    }
     .reveal.visible { opacity: 1; transform: none; }
     .no-js .reveal { opacity: 1; transform: none; }
+
+    /* ===== Keyframes ===== */
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(18px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes coin-drop {
+      0% { transform: translateY(-34px); opacity: 0; } 15% { opacity: 1; }
+      65% { transform: translateY(6px); opacity: 1; } 75%, 100% { transform: translateY(6px); opacity: 0; }
+    }
+    @keyframes wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+    @keyframes morph {
+      0% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0); }
+      100% { border-radius: 63% 37% 41% 59% / 57% 61% 39% 43%; transform: rotate(20deg); }
+    }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes pop-in { from { opacity: 0; transform: scale(.85) translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes fade-down { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes dash-move { to { stroke-dashoffset: -44; } }
+    @keyframes book-float { 0%, 100% { transform: rotateY(-16deg) rotateZ(-2deg) translateY(0); } 50% { transform: rotateY(-10deg) rotateZ(-1deg) translateY(-12px); } }
+    @keyframes wobble { 0%, 100% { transform: rotate(12deg) scale(1); } 50% { transform: rotate(4deg) scale(1.06); } }
 
     /* ===== Respect reduced-motion preferences ===== */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
       .reveal { opacity: 1; transform: none; }
-      .btn:hover, .help-card:hover, .t-card:hover, .socials a:hover { transform: none; }
+      .ribbon-track { animation: none; }
+      .squiggle path { stroke-dashoffset: 0; }
+      .btn:hover, .s-card:hover, .t-card:hover, .socials a:hover, .logo:hover .logo-mark, .s-card:hover .s-icon { transform: none; }
     }
   </style>
 </head>
 
 <body class="no-js">
   <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- ================= HEADER / NAV ================= -->
   <header class="site-header" id="site-header">
     <nav class="container nav" aria-label="Main navigation">
-      <!-- Logo placeholder — EDIT ME (swap the SVG for your <img src="logo.svg" alt="[Your Firm Name]">) -->
-      <a href="#home" class="logo" aria-label="[Your Firm Name] — back to top">
-        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <rect width="40" height="40" rx="10" fill="#0B2545"/>
-          <path d="M10 28 L17 20 L22 24 L30 13" fill="none" stroke="#13A579" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="30" cy="13" r="2.5" fill="#13A579"/>
+      <a href="#home" class="logo" aria-label="Finance Pro Agency, back to top">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#0F766E"/>
+          <path d="M14 30 32 15l18 15v19a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" fill="#FFF8EE"/>
+          <path d="M32 46s-8-4.6-8-9.6a4.3 4.3 0 0 1 8-2.2 4.3 4.3 0 0 1 8 2.2c0 5-8 9.6-8 9.6z" fill="#FF7A59"/>
+          <circle cx="49" cy="15" r="7" fill="#FFC845" stroke="#1F2A44" stroke-width="2"/>
         </svg>
-        <span class="logo-text">[Your Firm Name]</span>
+        <span class="logo-text">Finance Pro<small>Agency</small></span>
       </a>
 
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
 
       <div class="nav-menu" id="nav-menu">
         <ul>
-          <li><a class="nav-link" href="#home">Home</a></li>
-          <li><a class="nav-link" href="#how-we-help">How we help</a></li>
-          <li><a class="nav-link" href="#testimonials">Testimonials</a></li>
-          <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link" href="#how-it-works">How it works</a></li>
+          <li><a class="nav-link" href="#calculator">Calculator</a></li>
+          <li><a class="nav-link" href="#free-guide">Free guide</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
         </ul>
-        <a class="btn btn-primary btn-small" href="#enquiry">Book a consultation</a>
+        <a class="btn btn-primary btn-small" href="#enquiry">Book a free chat</a>
       </div>
     </nav>
   </header>
@@ -427,168 +765,541 @@
   <main id="main">
     <!-- ================= 1. HERO ================= -->
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <!-- Decorative abstract shapes -->
-      <div class="hero-shapes" aria-hidden="true">
-        <svg class="s1" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="none" stroke="#13A579" stroke-opacity=".5" stroke-width="1.5"/><circle cx="200" cy="200" r="110" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/><circle cx="200" cy="200" r="190" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5"/></svg>
-        <svg class="s2" viewBox="0 0 300 300"><path d="M40 160 Q90 60 160 110 T280 90" fill="none" stroke="#13A579" stroke-opacity=".6" stroke-width="2"/><path d="M20 200 Q90 110 160 160 T290 140" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2"/></svg>
-      </div>
+      <div class="hero-blob b1" aria-hidden="true"></div>
+      <div class="hero-blob b2" aria-hidden="true"></div>
 
-      <div class="container">
-        <div class="hero-inner">
-          <p class="tagline reveal">Plan today. Prosper tomorrow.</p>
-          <h1 id="hero-title" class="reveal">Take control of your <em>financial future.</em></h1>
-          <p class="lead reveal">Personalised, independent financial planning for busy professionals and growing families — so you can retire with confidence, protect what matters and grow your wealth with a clear plan.</p>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal">Plan today. Prosper tomorrow.</span>
+          <h1 id="hero-title" class="reveal" style="--d:1">Financial planning for
+            <span class="squiggle">happy families<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 Q 40 2 78 12 T 152 11 T 226 10 T 296 8" fill="none" stroke="#FFC845" stroke-width="7" stroke-linecap="round"/></svg></span>
+          </h1>
+          <p class="lead reveal" style="--d:2">Finance Pro Agency helps families save for their children's education, plan a comfortable retirement, choose the right insurance and grow their wealth, all with one simple, friendly plan in plain English.</p>
 
-          <div class="hero-ctas reveal">
-            <a class="btn btn-primary" href="#enquiry">Book a Free Consultation</a>
-            <a class="btn btn-secondary" href="#how-we-help">How We Help</a>
+          <div class="hero-ctas reveal" style="--d:3">
+            <a class="btn btn-primary" href="#enquiry">
+              Book a free chat
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-sun" href="#free-guide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+              Free family checklist
+            </a>
           </div>
+          <p class="hero-note reveal" style="--d:3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            No cost, no jargon, no pressure.
+          </p>
 
-          <!-- Trust indicators — EDIT ME -->
-          <ul class="trust-list reveal" aria-label="Why clients trust us">
-            <li>
-              <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-              500+ families helped
-            </li>
-            <li>
-              <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></span>
-              15 years' experience
-            </li>
-            <li>
-              <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-              Independent advice
-            </li>
+          <!-- Trust numbers — EDIT ME (change data-target AND the visible number) -->
+          <ul class="stats reveal" style="--d:4" aria-label="Why families trust us">
+            <li><strong><span class="count" data-target="500" data-suffix="+">500+</span></strong><span>families helped</span></li>
+            <li><strong><span class="count" data-target="15">15</span></strong><span>years' experience</span></li>
+            <li><strong>100%</strong><span>independent advice</span></li>
           </ul>
+        </div>
 
-          <!-- OPTIONAL hero image — uncomment and point to a royalty-free image (e.g. from Unsplash/Pexels):
-          <img class="hero-image" src="images/hero.jpg" width="1200" height="700" loading="lazy"
-               alt="A couple reviewing their financial plan with an adviser" />
-          -->
+        <!-- Animated illustration: a happy family, their home, a money tree and a piggy bank -->
+        <div class="hero-art reveal" style="--d:2">
+          <svg viewBox="0 0 480 430" role="img" aria-labelledby="art-title">
+            <title id="art-title">Illustration of a smiling family outside their home, with a piggy bank and a money tree growing coins</title>
+            <circle cx="240" cy="225" r="190" fill="#FFE6DC"/>
+            <!-- sun -->
+            <g transform="translate(400 78)">
+              <g class="a-spin" stroke="#FFC845" stroke-width="6" stroke-linecap="round">
+                <path d="M0-50v-12M0 50v12M-50 0h-12M50 0h12M-35-35l-9-9M35 35l9 9M-35 35l-9 9M35-35l9-9"/>
+              </g>
+              <circle r="32" fill="#FFC845" stroke="#1F2A44" stroke-width="4"/>
+              <path d="M-11 6q11 10 22 0" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="-10" cy="-6" r="3.5" fill="#1F2A44"/><circle cx="10" cy="-6" r="3.5" fill="#1F2A44"/>
+            </g>
+            <!-- clouds -->
+            <g class="a-cloud"><path d="M40 112a20 20 0 0 1 36-12 16 16 0 0 1 28 10 12 12 0 0 1 0 24H48a12 12 0 0 1-8-22z" fill="#fff" stroke="#1F2A44" stroke-width="3"/></g>
+            <g class="a-cloud d2"><path d="M250 58a16 16 0 0 1 29-9 13 13 0 0 1 22 8 10 10 0 0 1 0 19h-46a9 9 0 0 1-5-18z" fill="#fff" stroke="#1F2A44" stroke-width="3"/></g>
+            <!-- ground -->
+            <ellipse cx="240" cy="392" rx="228" ry="34" fill="#BFEBD9" stroke="#1F2A44" stroke-width="3"/>
+            <!-- house -->
+            <rect x="168" y="232" width="148" height="140" rx="12" fill="#fff" stroke="#1F2A44" stroke-width="4"/>
+            <path d="M150 244 242 160l92 84z" fill="#FF7A59" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="286" y="170" width="20" height="40" rx="4" fill="#FF7A59" stroke="#1F2A44" stroke-width="4"/>
+            <circle cx="242" cy="212" r="17" fill="#CDE8FF" stroke="#1F2A44" stroke-width="4"/>
+            <path d="M242 221s-7-4-7-8.4a3.8 3.8 0 0 1 7-1.9 3.8 3.8 0 0 1 7 1.9c0 4.4-7 8.4-7 8.4z" fill="#FF7A59"/>
+            <rect x="186" y="262" width="34" height="34" rx="8" fill="#CDE8FF" stroke="#1F2A44" stroke-width="4"/>
+            <rect x="264" y="262" width="34" height="34" rx="8" fill="#CDE8FF" stroke="#1F2A44" stroke-width="4"/>
+            <rect x="223" y="304" width="38" height="68" rx="10" fill="#5EC8B8" stroke="#1F2A44" stroke-width="4"/>
+            <circle cx="252" cy="340" r="3.5" fill="#1F2A44"/>
+            <!-- money tree -->
+            <g class="a-grow">
+              <path d="M392 384v-74" stroke="#8B5E3C" stroke-width="10" stroke-linecap="round"/>
+              <path d="M392 342l-16-14M392 328l15-12" stroke="#8B5E3C" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="392" cy="284" r="40" fill="#4CC38A" stroke="#1F2A44" stroke-width="4"/>
+              <circle cx="376" cy="272" r="10" fill="#FFC845" stroke="#1F2A44" stroke-width="3"/>
+              <circle cx="406" cy="296" r="10" fill="#FFC845" stroke="#1F2A44" stroke-width="3"/>
+              <circle cx="402" cy="262" r="8" fill="#FFC845" stroke="#1F2A44" stroke-width="3"/>
+            </g>
+            <!-- family -->
+            <g>
+              <!-- parent 1 (waving) -->
+              <rect x="44" y="318" width="40" height="60" rx="18" fill="#5EC8B8" stroke="#1F2A44" stroke-width="4"/>
+              <path class="a-wave" d="M50 330 L34 304" stroke="#1F2A44" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="64" cy="296" r="20" fill="#F6C9A8" stroke="#1F2A44" stroke-width="4"/>
+              <path d="M45 290q4-18 22-16 14 2 17 14-12-6-39 2z" fill="#3D2C2E"/>
+              <g class="a-blink"><circle cx="57" cy="297" r="2.8" fill="#1F2A44"/><circle cx="71" cy="297" r="2.8" fill="#1F2A44"/></g>
+              <path d="M58 305q6 5 12 0" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+              <!-- child -->
+              <rect x="92" y="342" width="28" height="36" rx="12" fill="#FFC845" stroke="#1F2A44" stroke-width="4"/>
+              <circle cx="106" cy="327" r="15" fill="#E8B48F" stroke="#1F2A44" stroke-width="4"/>
+              <path d="M92 322q2-14 15-13 11 1 13 10-8-3-28 3z" fill="#1F2A44"/>
+              <g class="a-blink"><circle cx="101" cy="328" r="2.4" fill="#1F2A44"/><circle cx="111" cy="328" r="2.4" fill="#1F2A44"/></g>
+              <path d="M101 334q5 4 10 0" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+              <!-- parent 2 -->
+              <rect x="126" y="314" width="40" height="64" rx="18" fill="#FF7A59" stroke="#1F2A44" stroke-width="4"/>
+              <circle cx="146" cy="292" r="20" fill="#C98E6B" stroke="#1F2A44" stroke-width="4"/>
+              <path d="M125 296q-2-26 22-26 22 0 20 26-4-14-21-14-17 0-21 14z" fill="#6B3F2A"/>
+              <g class="a-blink"><circle cx="139" cy="294" r="2.8" fill="#1F2A44"/><circle cx="153" cy="294" r="2.8" fill="#1F2A44"/></g>
+              <path d="M140 302q6 5 12 0" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="133" cy="301" r="3" fill="#FF7A59" opacity=".5"/><circle cx="159" cy="301" r="3" fill="#FF7A59" opacity=".5"/>
+            </g>
+            <!-- piggy bank (floating) with coin dropping in -->
+            <g class="a-float">
+              <ellipse cx="110" cy="196" rx="44" ry="34" fill="#FFB3C7" stroke="#1F2A44" stroke-width="4"/>
+              <path d="M86 168l-6-18 18 10" fill="#FFB3C7" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/>
+              <ellipse cx="66" cy="200" rx="10" ry="12" fill="#FF9AB5" stroke="#1F2A44" stroke-width="4"/>
+              <circle cx="63" cy="197" r="2" fill="#1F2A44"/><circle cx="69" cy="203" r="2" fill="#1F2A44"/>
+              <circle cx="88" cy="186" r="3.2" fill="#1F2A44"/>
+              <path d="M96 168h28" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/>
+              <path d="M88 226v10M130 226v10" stroke="#1F2A44" stroke-width="7" stroke-linecap="round"/>
+              <path d="M154 192q12-4 8 8" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>
+              <g class="a-drop"><circle cx="110" cy="152" r="11" fill="#FFC845" stroke="#1F2A44" stroke-width="3"/><path d="M110 146v12" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/></g>
+            </g>
+            <!-- floating coins -->
+            <g class="a-float d2"><circle cx="344" cy="150" r="14" fill="#FFC845" stroke="#1F2A44" stroke-width="3"/><path d="M344 142v16" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/></g>
+            <g class="a-float d3"><circle cx="190" cy="130" r="10" fill="#FFC845" stroke="#1F2A44" stroke-width="3"/></g>
+            <!-- sparkles -->
+            <path class="a-float d2" d="M450 200l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#5EC8B8"/>
+            <path class="a-float" d="M24 250l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FF7A59"/>
+          </svg>
+
+          <div class="bubble q1" aria-hidden="true">
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>
+            Uni fund on track
+          </div>
+          <div class="bubble q2" aria-hidden="true">
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></i>
+            Family protected
+          </div>
         </div>
       </div>
 
-      <!-- "How we help" (linked from the secondary hero button) -->
-      <div class="container help" id="how-we-help">
-        <div class="help-panel reveal">
-          <span class="eyebrow" style="display:block;text-align:center">How we help</span>
-          <h2>Clear advice for every stage of life</h2>
-          <p>We take the time to understand your goals, then build a simple, practical plan — and stay with you as life changes.</p>
-          <div class="help-grid">
-            <article class="help-card">
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-              <h3>Retirement planning</h3>
-              <p>Know how much you need, and how to get there, so you can retire on your terms.</p>
-            </article>
-            <article class="help-card">
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-              <h3>Investments</h3>
-              <p>A diversified portfolio matched to your goals, timeline and comfort with risk.</p>
-            </article>
-            <article class="help-card">
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-              <h3>Insurance</h3>
-              <p>The right cover for your family — without paying for what you don't need.</p>
-            </article>
-            <article class="help-card">
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-              <h3>Wealth protection</h3>
-              <p>Estate, legacy and tax-aware strategies to protect what you've built.</p>
-            </article>
+      <!-- Scrolling ribbon of topics -->
+      <div class="ribbon" aria-hidden="true">
+        <div class="ribbon-track">
+          <ul><li>Education savings</li><li>Retirement planning</li><li>Family insurance</li><li>Investments</li><li>Emergency funds</li><li>Estate &amp; legacy</li><li>First home</li></ul>
+          <ul><li>Education savings</li><li>Retirement planning</li><li>Family insurance</li><li>Investments</li><li>Emergency funds</li><li>Estate &amp; legacy</li><li>First home</li></ul>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 240 90 480 10 720 45 S 1200 90 1440 40 V90 H0Z" fill="#FFFFFF"/></svg>
+    </section>
+
+    <!-- ================= 2. SERVICES ================= -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What we do</span>
+          <h2 id="services-title">Financial planning services for every stage of family life</h2>
+          <p>From your first baby to your last day at work, we build one clear plan around the people you love, then stay with you as life changes.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="s-card reveal" style="--d:0;--tint:var(--tint-mint)">
+            <div class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <span class="tag">Most popular</span>
+            <h3>Family financial planning</h3>
+            <p>One simple plan that brings your budget, savings, protection and goals together, so everyone knows where they stand.</p>
+          </article>
+          <article class="s-card reveal" style="--d:1;--tint:var(--tint-sun)">
+            <div class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 10v6"/></svg></div>
+            <h3>Children's education savings</h3>
+            <p>Start early and save smart for school, university and beyond, without squeezing today's family budget.</p>
+          </article>
+          <article class="s-card reveal" style="--d:2;--tint:var(--tint-coral)">
+            <div class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M4.9 6.9l2.1 2.1M2 15h3M19 15h3M17 9l2.1-2.1"/><path d="M7 15a5 5 0 0 1 10 0"/><path d="M2 19h20"/></svg></div>
+            <h3>Retirement planning</h3>
+            <p>Know how much you need and how to get there, so you can retire on your terms and enjoy the grandkids.</p>
+          </article>
+          <article class="s-card reveal" style="--d:0;--tint:var(--tint-sky)">
+            <div class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Insurance &amp; family protection</h3>
+            <p>The right life, health and income cover for your family, without paying for what you don't need.</p>
+          </article>
+          <article class="s-card reveal" style="--d:1;--tint:var(--tint-pink)">
+            <div class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+            <h3>Investment planning</h3>
+            <p>A diversified, easy-to-understand portfolio matched to your goals, timeline and comfort with risk.</p>
+          </article>
+          <article class="s-card reveal" style="--d:2;--tint:var(--tint-mint)">
+            <div class="s-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 18s-3.5-2-3.5-4.2A1.8 1.8 0 0 1 12 13a1.8 1.8 0 0 1 3.5.8C15.5 16 12 18 12 18z"/></svg></div>
+            <h3>Estate &amp; legacy planning</h3>
+            <p>Wills, nominations and tax-aware strategies that protect what you've built and look after the next generation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path d="M0 40 C 300 0 520 90 760 50 S 1220 0 1440 50 V90 H0Z" fill="#FFF8EE"/></svg>
+
+    <!-- ================= 3. HOW IT WORKS ================= -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2 id="how-title">Your family plan in 3 easy steps</h2>
+          <p>No paperwork mountains, no confusing jargon. Just friendly guidance, one step at a time.</p>
+        </div>
+
+        <div style="position:relative">
+          <svg class="steps-path" id="steps-path" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 100 -10 200 70 300 30 S 500 -10 600 30" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/></svg>
+          <ol class="steps">
+            <li class="step reveal" style="--d:0">
+              <div class="step-badge" style="--tint:var(--tint-sun)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01" stroke-width="3"/></svg></div>
+              <h3>Have a free chat</h3>
+              <p>Tell us about your family, your worries and your dreams over a relaxed 30–45 minute call or coffee.</p>
+            </li>
+            <li class="step reveal" style="--d:1">
+              <div class="step-badge" style="--tint:var(--tint-pink)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 11l2 2 4-4M9 17h6"/></svg></div>
+              <h3>Get your family plan</h3>
+              <p>We create a simple, personalised plan covering savings, protection, investments and the big milestones ahead.</p>
+            </li>
+            <li class="step reveal" style="--d:2">
+              <div class="step-badge" style="--tint:var(--tint-mint)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3.3-2.5-5-6-5 0 3.3 2.5 5 6 5z"/><path d="M7 21h10"/></svg></div>
+              <h3>Grow together</h3>
+              <p>We check in regularly and adjust your plan as your family grows, so you're always on track.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="center-cta reveal"><a class="btn btn-primary" href="#enquiry">Start with step 1: book a free chat</a></div>
+      </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 240 90 480 10 720 45 S 1200 90 1440 40 V90 H0Z" fill="#E3F5EF"/></svg>
+
+    <!-- ================= 4. CALCULATOR (lead magnet #1) ================= -->
+    <section class="section calc-section" id="calculator" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Free tool</span>
+          <h2 id="calc-title">Family savings goal calculator</h2>
+          <p>How much should you save each month for your child's education, retirement or a rainy-day fund? Find out in 10 seconds.</p>
+        </div>
+
+        <div class="calc-grid">
+          <form class="panel reveal" id="calc-form" aria-label="Savings goal calculator">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg>Your goal</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="calc-goal">What are you saving for?</label>
+                <select id="calc-goal">
+                  <option value="education">My child's education</option>
+                  <option value="retirement">A comfortable retirement</option>
+                  <option value="emergency">A family emergency fund</option>
+                  <option value="home">Our first home</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="calc-target">How much will you need?</label>
+                <div class="input-prefix"><span aria-hidden="true">$</span><input id="calc-target" type="number" inputmode="numeric" min="0" step="1000" value="80000" /></div>
+              </div>
+              <div class="field">
+                <label for="calc-years">When do you need it?</label>
+                <div class="range-row"><input id="calc-years" type="range" min="1" max="35" value="15" aria-describedby="calc-years-out" /><output id="calc-years-out" for="calc-years">15 years</output></div>
+              </div>
+              <div class="field">
+                <label for="calc-saved">Already saved <span class="optional">(optional)</span></label>
+                <div class="input-prefix"><span aria-hidden="true">$</span><input id="calc-saved" type="number" inputmode="numeric" min="0" step="500" value="5000" /></div>
+              </div>
+              <div class="field">
+                <label for="calc-rate">Assumed yearly growth</label>
+                <select id="calc-rate">
+                  <option value="0">0% (cash savings)</option>
+                  <option value="2">2% (cautious)</option>
+                  <option value="4" selected>4% (balanced)</option>
+                  <option value="6">6% (growth)</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <div class="panel result-card reveal" style="--d:1" aria-labelledby="calc-result-title">
+            <h3 id="calc-result-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Your result</h3>
+            <div aria-live="polite">
+              <p class="result-amount"><span id="calc-monthly">$288</span> <small>/ month</small></p>
+              <p class="result-sentence" id="calc-sentence">Save about this much every month to reach your goal.</p>
+            </div>
+            <div class="bar" aria-hidden="true"><div class="bar-fill" id="calc-bar"></div></div>
+            <div class="legend">
+              <span><i style="background:var(--mint)"></i>You put in <strong id="calc-contrib">$0</strong></span>
+              <span><i style="background:var(--sun)"></i>Growth adds <strong id="calc-growth">$0</strong></span>
+            </div>
+            <p class="calc-note">For illustration only, not financial advice. Returns are assumed and not guaranteed; inflation and fees are not included.</p>
+
+            <!-- Capture: email the result + checklist -->
+            <div class="mini-lead">
+              <form id="calc-lead-form" action="#" method="POST" novalidate>
+                <p class="label-lead">Email me this plan + the free Family Money Checklist</p>
+                <div class="form-alert" role="alert" hidden></div>
+                <input type="hidden" name="lead_source" value="Savings calculator" />
+                <input type="hidden" name="_subject" value="New calculator lead (Finance Pro Agency)" />
+                <input type="hidden" name="calculator_result" id="calc-summary" value="" />
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="calc-email">Your email</label>
+                    <input id="calc-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="calc-email-error" placeholder="you@example.com" />
+                    <span class="error-msg" id="calc-email-error"></span>
+                  </div>
+                  <div class="hp-field" aria-hidden="true"><label for="calc-website">Leave this field empty</label><input id="calc-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></div>
+                  <div class="field">
+                    <div class="consent">
+                      <input id="calc-consent" name="consent" type="checkbox" value="yes" required aria-describedby="calc-consent-error" />
+                      <label for="calc-consent">Send me my result and helpful family money tips from Finance Pro Agency. Unsubscribe anytime.</label>
+                    </div>
+                    <span class="error-msg" id="calc-consent-error"></span>
+                  </div>
+                  <button type="submit" class="btn btn-sun btn-block"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Email me my plan</span></button>
+                </div>
+              </form>
+              <div class="form-success" id="calc-success" role="status" tabindex="-1" hidden>
+                <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+                <h4>On its way to your inbox!</h4>
+                <p>Want a plan built around your real numbers? Our advisers can help, for free.</p>
+                <a class="btn btn-sun" href="#enquiry">Book a free chat</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 2. TESTIMONIALS ================= -->
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:#E3F5EF"><path d="M0 40 C 300 0 520 90 760 50 S 1220 0 1440 50 V90 H0Z" fill="#FFF1D3"/></svg>
+
+    <!-- ================= 5. FREE GUIDE (lead magnet #2) ================= -->
+    <section class="section guide-section" id="free-guide" aria-labelledby="guide-title">
+      <div class="container guide-grid">
+        <div class="book-wrap reveal">
+          <div class="book" aria-hidden="true">
+            <span class="b-badge">FREE</span>
+            <span class="b-kicker">Finance Pro Agency</span>
+            <span class="b-title">The Family Money Checklist</span>
+            <span class="b-sub">12 simple steps to protect &amp; grow your family's finances</span>
+            <svg class="b-art" viewBox="0 0 120 80">
+              <rect x="10" y="10" width="100" height="62" rx="10" fill="#FFF8EE" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M24 28l5 5 9-9M24 48l5 5 9-9" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M48 30h46M48 50h34" stroke="#FFC845" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <div class="reveal">
+            <span class="eyebrow">Free download</span>
+            <h2 id="guide-title">Get the Family Money Checklist, free</h2>
+            <p style="color:var(--muted);font-size:1.1rem">A friendly, 10-minute read that shows exactly where your family stands, and the next steps to feel confident about money.</p>
+          </div>
+          <ul class="inside reveal" style="--d:1">
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>How big your family's emergency fund should be</li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>The 5 insurance gaps most young families miss</li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>A simple way to start your child's education fund</li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>A 15-minute retirement health check</li>
+          </ul>
+          <!-- EDIT ME: update the number once you have real download figures -->
+          <p class="proof reveal" style="--d:2">
+            <span class="faces" aria-hidden="true"><span style="background:var(--sun)">AL</span><span style="background:var(--pink)">RK</span><span style="background:var(--mint)">JT</span><span style="background:var(--sky)">+</span></span>
+            Join hundreds of families planning smarter
+          </p>
+
+          <div class="panel reveal" style="--d:3">
+            <form id="guide-form" action="#" method="POST" novalidate>
+              <div class="form-alert" role="alert" hidden></div>
+              <input type="hidden" name="lead_source" value="Family Money Checklist" />
+              <input type="hidden" name="_subject" value="New checklist download (Finance Pro Agency)" />
+              <div class="form-grid two">
+                <div class="field">
+                  <label for="guide-name">First name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="guide-name" name="first_name" type="text" autocomplete="given-name" required aria-describedby="guide-name-error" />
+                  <span class="error-msg" id="guide-name-error"></span>
+                </div>
+                <div class="field">
+                  <label for="guide-email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input id="guide-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="guide-email-error" />
+                  <span class="error-msg" id="guide-email-error"></span>
+                </div>
+                <div class="hp-field" aria-hidden="true"><label for="guide-website">Leave this field empty</label><input id="guide-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></div>
+                <div class="field span-2">
+                  <div class="consent">
+                    <input id="guide-consent" name="consent" type="checkbox" value="yes" required aria-describedby="guide-consent-error" />
+                    <label for="guide-consent">Send me the checklist and occasional family money tips from Finance Pro Agency. Unsubscribe anytime. <span class="req" aria-hidden="true">*</span></label>
+                  </div>
+                  <span class="error-msg" id="guide-consent-error"></span>
+                </div>
+                <div class="span-2">
+                  <button type="submit" class="btn btn-primary btn-block"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Send me the free checklist</span></button>
+                  <p class="form-note">No spam, ever. We never share your details.</p>
+                </div>
+              </div>
+            </form>
+            <div class="form-success" id="guide-success" role="status" tabindex="-1" hidden>
+              <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+              <h3>Yay! Check your inbox</h3>
+              <p>Your Family Money Checklist is on its way. <a id="guide-download" href="#" hidden>Or download it right now.</a></p>
+              <p>Next step: talk it through with an adviser, free.</p>
+              <a class="btn btn-sun" href="#enquiry">Book a free chat</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:#FFF1D3"><path d="M0 50 C 240 90 480 10 720 45 S 1200 90 1440 40 V90 H0Z" fill="#FFFFFF"/></svg>
+
+    <!-- ================= 6. TESTIMONIALS ================= -->
     <section class="section testimonials" id="testimonials" aria-labelledby="testimonials-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Testimonials</span>
+          <span class="eyebrow">Happy families</span>
           <h2 id="testimonials-title">What our clients say</h2>
           <p>Real conversations, real plans, real peace of mind.</p>
         </div>
 
-        <!-- Swipeable on mobile (scroll-snap), 3-column grid on desktop -->
         <ul class="t-track reveal" id="t-track" tabindex="0" aria-label="Client testimonials (swipe or scroll to see more)">
-
           <!-- PLACEHOLDER TESTIMONIAL 1 — replace with a real, approved client testimonial -->
-          <li class="t-card">
+          <li class="t-card" style="--tint:var(--tint-mint)">
             <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
             </div>
             <blockquote><p>[Placeholder] They explained our options in plain English and gave us a retirement plan we actually understand. For the first time, we feel in control.</p></blockquote>
             <div class="t-person">
-              <span class="avatar" aria-hidden="true">SL</span>
+              <span class="avatar" style="--av:var(--sun)" aria-hidden="true">SL</span>
               <div><cite class="t-name">Sarah L.</cite><span class="t-role">Marketing Manager, Singapore</span></div>
             </div>
           </li>
 
           <!-- PLACEHOLDER TESTIMONIAL 2 -->
-          <li class="t-card">
+          <li class="t-card" style="--tint:var(--tint-sun)">
             <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
             </div>
             <blockquote><p>[Placeholder] With two young kids, we needed help with insurance and education savings. The process was calm, patient and never pushy.</p></blockquote>
             <div class="t-person">
-              <span class="avatar" aria-hidden="true">DK</span>
+              <span class="avatar" style="--av:var(--pink)" aria-hidden="true">DK</span>
               <div><cite class="t-name">Daniel &amp; Priya K.</cite><span class="t-role">Parents of two, Kuala Lumpur</span></div>
             </div>
           </li>
 
           <!-- PLACEHOLDER TESTIMONIAL 3 -->
-          <li class="t-card">
+          <li class="t-card" style="--tint:var(--tint-sky)">
             <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
             </div>
             <blockquote><p>[Placeholder] I'd been putting off investing for years. They built a simple plan around my goals and check in regularly. Highly recommended.</p></blockquote>
             <div class="t-person">
-              <span class="avatar" aria-hidden="true">MT</span>
+              <span class="avatar" style="--av:var(--mint)" aria-hidden="true">MT</span>
               <div><cite class="t-name">Marcus T.</cite><span class="t-role">Software Engineer, Sydney</span></div>
             </div>
           </li>
         </ul>
 
-        <!-- Carousel dots (mobile only; built by JS) -->
-        <div class="t-dots" id="t-dots" role="group" aria-label="Choose testimonial"></div>
+        <!-- Carousel controls (mobile only; dots built by JS) -->
+        <div class="t-controls">
+          <button type="button" class="t-arrow" id="t-prev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div class="t-dots" id="t-dots" role="group" aria-label="Choose testimonial"></div>
+          <button type="button" class="t-arrow" id="t-next" aria-label="Next testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
 
         <p class="placeholder-note">Placeholder testimonials shown for layout purposes. Check your local advertising rules before publishing client testimonials.</p>
       </div>
     </section>
 
-    <!-- ================= 3. ENQUIRY FORM ================= -->
-    <section class="section" id="enquiry" aria-labelledby="enquiry-title">
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path d="M0 40 C 300 0 520 90 760 50 S 1220 0 1440 50 V90 H0Z" fill="#FFF8EE"/></svg>
+
+    <!-- ================= 7. FAQ (keep in sync with the FAQPage JSON-LD in <head>) ================= -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Questions</span>
+          <h2 id="faq-title">Family financial planning FAQs</h2>
+          <p>Straight answers to the questions families ask us most.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary><h3>What does a family financial planner do?</h3><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer"><p>A family financial planner looks at your whole picture (income, savings, insurance, investments and goals like your children's education or retirement) and turns it into one simple plan. We then check in regularly and adjust the plan as your family grows.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Is the first consultation really free?</h3><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer"><p>Yes. Your first 30 to 45 minute chat is free and there is no obligation. It is a relaxed conversation about where you are today and where you would like to be.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Do I need a lot of money to start financial planning?</h3><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer"><p>Not at all. Many families start with a small monthly amount. Planning early, even with modest savings, usually matters more than how much you start with.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>How much should I save for my child's education?</h3><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer"><p>It depends on your child's age, the type of education you have in mind and how long you have to save. Try our free <a href="#calculator">savings goal calculator</a> for a quick estimate, then book a free chat for a plan tailored to your family.</p></div>
+          </details>
+          <!-- EDIT ME: confirm this matches how your firm is paid (keep the JSON-LD copy identical) -->
+          <details class="faq-item reveal">
+            <summary><h3>How are you paid?</h3><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer"><p>We always explain how we are paid, and exactly what our advice will cost you, clearly and in writing before you decide to go ahead. No surprises.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Can we meet online?</h3><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer"><p>Yes. We meet in person or online, whichever suits your family's schedule best, including evenings by arrangement.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Is my information kept confidential?</h3><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer"><p>Always. Your details are only used to help with your enquiry and plan. We never sell or share your information.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 240 90 480 10 720 45 S 1200 90 1440 40 V90 H0Z" fill="#EAF3FF"/></svg>
+
+    <!-- ================= 8. ENQUIRY FORM ================= -->
+    <section class="section enquiry" id="enquiry" aria-labelledby="enquiry-title">
       <div class="container enquiry-grid">
         <div class="enquiry-intro reveal">
           <div class="section-head">
             <span class="eyebrow">Free consultation</span>
-            <h2 id="enquiry-title">Book your free consultation</h2>
+            <h2 id="enquiry-title">Book your free family finance chat</h2>
             <p>A relaxed, no-obligation conversation about where you are today and where you'd like to be. We'll get back to you within one business day.</p>
           </div>
           <ul class="checklist">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 30–45 minutes, in person or online</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No jargon, no pressure, no cost</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Your details are kept confidential</li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>30–45 minutes, in person or online</li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>No jargon, no pressure, no cost</li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Kids welcome on video calls!</li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Your details are kept confidential</li>
           </ul>
+          <div class="adviser">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#FFC845" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M12 56q4-16 20-16t20 16" fill="#0F766E" stroke="#1F2A44" stroke-width="3"/>
+              <circle cx="32" cy="26" r="11" fill="#F6C9A8" stroke="#1F2A44" stroke-width="3"/>
+              <path d="M21 24q1-12 12-11 10 1 10 10-8-5-22 1z" fill="#3D2C2E"/>
+              <circle cx="28" cy="27" r="1.6" fill="#1F2A44"/><circle cx="36" cy="27" r="1.6" fill="#1F2A44"/>
+              <path d="M29 31q3 2.5 6 0" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <p><strong>A real person replies, fast</strong>Every enquiry goes straight to one of our friendly advisers, usually within a few hours.</p>
+          </div>
         </div>
 
-        <div class="form-card reveal">
+        <div class="panel reveal" style="--d:1">
           <!-- action is set from FORM_ACTION in the script CONFIG block -->
           <form id="enquiry-form" action="#" method="POST" novalidate>
             <div class="form-alert" id="form-alert" role="alert" hidden></div>
+            <input type="hidden" name="lead_source" value="Consultation request" />
+            <input type="hidden" name="_subject" value="New consultation request (Finance Pro Agency)" />
 
-            <div class="form-grid">
+            <div class="form-grid two">
               <div class="field span-2">
                 <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
                 <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
@@ -611,11 +1322,12 @@
                 <label for="goal">Main goal <span class="req" aria-hidden="true">*</span></label>
                 <select id="goal" name="goal" required aria-describedby="goal-error">
                   <option value="">Please choose…</option>
-                  <option>Retirement planning</option>
-                  <option>Investment</option>
-                  <option>Insurance</option>
+                  <option>Family financial plan</option>
                   <option>Education funding</option>
-                  <option>Wealth protection</option>
+                  <option>Retirement planning</option>
+                  <option>Insurance &amp; protection</option>
+                  <option>Investment</option>
+                  <option>Estate &amp; legacy</option>
                   <option>Other</option>
                 </select>
                 <span class="error-msg" id="goal-error"></span>
@@ -635,7 +1347,7 @@
 
               <div class="field span-2">
                 <label for="message">Message <span class="optional">(optional)</span></label>
-                <textarea id="message" name="message" maxlength="2000" aria-describedby="message-error" placeholder="Tell us a little about your situation or questions."></textarea>
+                <textarea id="message" name="message" maxlength="2000" aria-describedby="message-error" placeholder="Tell us a little about your family or your questions."></textarea>
                 <span class="error-msg" id="message-error"></span>
               </div>
 
@@ -648,13 +1360,13 @@
               <div class="field span-2">
                 <div class="consent">
                   <input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error" />
-                  <label for="consent">I agree to be contacted by [Your Firm Name] about my enquiry. <span class="req" aria-hidden="true">*</span></label>
+                  <label for="consent">I agree to be contacted by Finance Pro Agency about my enquiry. <span class="req" aria-hidden="true">*</span></label>
                 </div>
                 <span class="error-msg" id="consent-error"></span>
               </div>
 
-              <div class="form-actions span-2">
-                <button type="submit" class="btn btn-primary" id="submit-btn">
+              <div class="span-2">
+                <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
                   <span class="spinner" aria-hidden="true"></span>
                   <span class="btn-label">Request my free consultation</span>
                 </button>
@@ -663,10 +1375,9 @@
             </div>
           </form>
 
-          <!-- Success message (shown after submission) -->
           <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
-            <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-            <h3>Thank you — we've received your enquiry!</h3>
+            <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h3>Thank you! We've received your enquiry</h3>
             <p>One of our advisers will be in touch within one business day at your preferred time.</p>
           </div>
         </div>
@@ -674,31 +1385,31 @@
     </section>
   </main>
 
-  <!-- ================= 4. FOOTER ================= -->
+  <!-- ================= 9. FOOTER ================= -->
   <footer class="site-footer" id="contact">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <!-- Logo placeholder — EDIT ME -->
-          <a href="#home" class="logo" aria-label="[Your Firm Name] — back to top">
-            <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
-              <rect width="40" height="40" rx="10" fill="#13315C"/>
-              <path d="M10 28 L17 20 L22 24 L30 13" fill="none" stroke="#13A579" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="30" cy="13" r="2.5" fill="#13A579"/>
+          <a href="#home" class="logo" aria-label="Finance Pro Agency, back to top">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="18" fill="#0F766E"/>
+              <path d="M14 30 32 15l18 15v19a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" fill="#FFF8EE"/>
+              <path d="M32 46s-8-4.6-8-9.6a4.3 4.3 0 0 1 8-2.2 4.3 4.3 0 0 1 8 2.2c0 5-8 9.6-8 9.6z" fill="#FF7A59"/>
+              <circle cx="49" cy="15" r="7" fill="#FFC845" stroke="#1F2A44" stroke-width="2"/>
             </svg>
-            <span class="logo-text">[Your Firm Name]</span>
+            <span class="logo-text">Finance Pro<small>Agency</small></span>
           </a>
-          <p>Independent financial planning for professionals and families. We help you plan for retirement, invest with purpose and protect the people you love.</p>
+          <p>Friendly, independent financial planning for families. We help you save for your children's future, plan for retirement and protect the people you love.</p>
 
-          <!-- Social links — EDIT ME (replace # with your profile URLs) -->
+          <!-- Social links — EDIT ME (replace # with your profile URLs; add them to JSON-LD "sameAs" too) -->
           <div class="socials">
-            <a href="#" aria-label="[Your Firm Name] on LinkedIn" rel="noopener">
+            <a href="#" aria-label="Finance Pro Agency on LinkedIn" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
             </a>
-            <a href="#" aria-label="[Your Firm Name] on Facebook" rel="noopener">
+            <a href="#" aria-label="Finance Pro Agency on Facebook" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
             </a>
-            <a href="#" aria-label="[Your Firm Name] on Instagram" rel="noopener">
+            <a href="#" aria-label="Finance Pro Agency on Instagram" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.86 5.86 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
             </a>
           </div>
@@ -707,16 +1418,19 @@
         <nav aria-label="Footer quick links">
           <h2>Quick links</h2>
           <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#how-we-help">How we help</a></li>
-            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#services">Financial planning services</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#calculator">Savings goal calculator</a></li>
+            <li><a href="#free-guide">Free Family Money Checklist</a></li>
+            <li><a href="#testimonials">Client stories</a></li>
+            <li><a href="#faq">FAQs</a></li>
             <li><a href="#enquiry">Book a free consultation</a></li>
           </ul>
         </nav>
 
         <div>
           <h2>Contact us</h2>
-          <!-- Contact details — EDIT ME -->
+          <!-- Contact details — EDIT ME (keep identical to the JSON-LD for local SEO) -->
           <address>
             <span class="contact-row">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -742,7 +1456,7 @@
       <p class="disclaimer">This website is for general information only and does not constitute financial advice. Past performance is not indicative of future results. Please speak to a licensed financial adviser before making any decisions.</p>
 
       <div class="footer-bottom">
-        <p style="margin:0">&copy; <span id="year">2026</span> [Your Firm Name]. All rights reserved.</p>
+        <p style="margin:0">&copy; <span id="year">2026</span> Finance Pro Agency. All rights reserved.</p>
         <ul>
           <li><a href="#privacy">Privacy Policy</a></li>   <!-- EDIT ME: link to your privacy page -->
           <li><a href="#terms">Terms</a></li>             <!-- EDIT ME: link to your terms page -->
@@ -751,34 +1465,117 @@
     </div>
   </footer>
 
+  <!-- Sticky mobile call-to-action bar (shown after the hero on small screens) -->
+  <div class="mobile-cta" id="mobile-cta">
+    <a class="btn btn-sun" href="#free-guide">Free checklist</a>
+    <a class="btn btn-primary" href="#enquiry">Book a free chat</a>
+  </div>
+
+  <!-- Exit-intent popup (desktop only, at most once every POPUP_DELAY_DAYS, never after sign-up) -->
+  <dialog class="popup" id="lead-popup" aria-labelledby="popup-title">
+    <div class="popup-inner">
+      <button type="button" class="popup-close" id="popup-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <svg class="popup-art" viewBox="0 0 120 100" aria-hidden="true">
+        <ellipse cx="60" cy="58" rx="44" ry="34" fill="#FFB3C7" stroke="#1F2A44" stroke-width="4"/>
+        <path d="M36 30l-6-18 18 10" fill="#FFB3C7" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="17" cy="62" rx="10" ry="12" fill="#FF9AB5" stroke="#1F2A44" stroke-width="4"/>
+        <circle cx="14" cy="59" r="2" fill="#1F2A44"/><circle cx="20" cy="65" r="2" fill="#1F2A44"/>
+        <circle cx="40" cy="48" r="3.2" fill="#1F2A44"/><path d="M48 30h26" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="61" cy="12" r="11" fill="#FFC845" stroke="#1F2A44" stroke-width="3"/>
+      </svg>
+      <h2 id="popup-title">Wait! Grab your free checklist</h2>
+      <p>The Family Money Checklist: 12 simple steps to protect and grow your family's finances. Free, in your inbox in seconds.</p>
+      <form id="popup-form" action="#" method="POST" novalidate>
+        <div class="form-alert" role="alert" hidden></div>
+        <input type="hidden" name="lead_source" value="Exit popup: Family Money Checklist" />
+        <input type="hidden" name="_subject" value="New checklist download (Finance Pro Agency)" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="popup-email">Your email</label>
+            <input id="popup-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="popup-email-error" placeholder="you@example.com" />
+            <span class="error-msg" id="popup-email-error"></span>
+          </div>
+          <div class="hp-field" aria-hidden="true"><label for="popup-website">Leave this field empty</label><input id="popup-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></div>
+          <div class="field">
+            <div class="consent">
+              <input id="popup-consent" name="consent" type="checkbox" value="yes" required aria-describedby="popup-consent-error" />
+              <label for="popup-consent">Send me the checklist and occasional tips. Unsubscribe anytime.</label>
+            </div>
+            <span class="error-msg" id="popup-consent-error"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Send me the checklist</span></button>
+        </div>
+      </form>
+      <div class="form-success" id="popup-success" role="status" tabindex="-1" hidden>
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>It's on its way!</h3>
+        <p>Check your inbox for your Family Money Checklist.</p>
+      </div>
+      <button type="button" class="popup-skip" id="popup-skip">No thanks, maybe later</button>
+    </div>
+  </dialog>
+
   <script>
     /* ===================================================================
        CONFIG — EDIT ME
-       FORM_ACTION: where the enquiry form is sent.
-         • Formspree: create a form at https://formspree.io, then paste its
-           endpoint here, e.g. "https://formspree.io/f/abcdwxyz".
+       FORM_ACTION ........ where consultation requests are sent.
+       LEAD_FORM_ACTION ... where free-checklist / calculator / popup sign-ups are sent
+                            (can be the same endpoint; each form sends a "lead_source").
+         • Formspree: create a form at https://formspree.io and paste its endpoint,
+           e.g. "https://formspree.io/f/abcdwxyz". Set up an autoresponder there
+           (or connect Mailchimp/MailerLite) to email the checklist automatically.
          • Or use your own backend URL that accepts a POST with form data.
-       While it still contains "YOUR_FORM_ID", submissions are SIMULATED
-       (nothing is sent) so you can preview the success state.
+       While a URL still contains "YOUR_FORM_ID", submissions are SIMULATED.
+       GUIDE_URL .......... optional link to the checklist PDF. If set, an instant
+                            "download it now" link appears after sign-up.
        =================================================================== */
     const CONFIG = {
       FORM_ACTION: "https://formspree.io/f/YOUR_FORM_ID",
-      BUSINESS_NAME: "[Your Firm Name]",
+      LEAD_FORM_ACTION: "https://formspree.io/f/YOUR_FORM_ID",
+      GUIDE_URL: "",
+      BUSINESS_NAME: "Finance Pro Agency",
+      CURRENCY: "$",
+      POPUP_DELAY_DAYS: 7,
     };
 
     (function () {
       "use strict";
       document.body.classList.remove("no-js");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const store = {
+        get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+      };
+      const money = (n) => CONFIG.CURRENCY + Math.round(n).toLocaleString("en-US");
 
       /* ---------- Footer year ---------- */
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      /* ---------- Sticky header shadow ---------- */
+      /* ---------- Sticky header shadow + scroll progress + mobile CTA bar ---------- */
       const header = document.getElementById("site-header");
-      const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+      const progress = document.getElementById("progress");
+      const mobileCta = document.getElementById("mobile-cta");
+      const hero = document.getElementById("home");
+      let ctaBlocked = false; // true while a form section is on screen
+      const onScroll = () => {
+        const y = window.scrollY;
+        header.classList.toggle("scrolled", y > 8);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+        mobileCta.classList.toggle("show", y > hero.offsetHeight * 0.7 && !ctaBlocked);
+      };
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
+      if ("IntersectionObserver" in window) {
+        const formSections = ["free-guide", "enquiry", "contact"].map((id) => document.getElementById(id));
+        const visibleForms = new Set();
+        const ctaWatcher = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) visibleForms.add(e.target); else visibleForms.delete(e.target); });
+          ctaBlocked = visibleForms.size > 0;
+          onScroll();
+        }, { threshold: 0.15 });
+        formSections.forEach((s) => ctaWatcher.observe(s));
+      }
 
       /* ---------- Mobile navigation ---------- */
       const toggle = document.getElementById("nav-toggle");
@@ -796,7 +1593,7 @@
 
       /* ---------- Active nav link while scrolling ---------- */
       const links = document.querySelectorAll(".nav-link");
-      const sections = ["home", "how-we-help", "testimonials", "enquiry", "contact"]
+      const sections = ["home", "services", "how-it-works", "calculator", "free-guide", "testimonials", "faq", "enquiry", "contact"]
         .map((id) => document.getElementById(id)).filter(Boolean);
       if ("IntersectionObserver" in window) {
         const spy = new IntersectionObserver((entries) => {
@@ -812,60 +1609,133 @@
         sections.forEach((s) => spy.observe(s));
       }
 
-      /* ---------- Scroll-reveal animations ---------- */
+      /* ---------- Count-up numbers ---------- */
+      const tween = (from, to, ms, onFrame) => {
+        if (reduceMotion) { onFrame(to); return; }
+        const start = performance.now();
+        const step = (now) => {
+          const t = Math.min((now - start) / ms, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          onFrame(from + (to - from) * eased);
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      const runCount = (el) => {
+        const target = Number(el.dataset.target), suffix = el.dataset.suffix || "";
+        tween(0, target, 1600, (v) => { el.textContent = Math.round(v) + suffix; });
+      };
+
+      /* ---------- Scroll-reveal animations (+ counters + path) ---------- */
       const reveals = document.querySelectorAll(".reveal");
+      const counters = document.querySelectorAll(".count");
+      const stepsPath = document.getElementById("steps-path");
       if (reduceMotion || !("IntersectionObserver" in window)) {
         reveals.forEach((el) => el.classList.add("visible"));
+        stepsPath.classList.add("visible");
       } else {
         const io = new IntersectionObserver((entries, obs) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) { entry.target.classList.add("visible"); obs.unobserve(entry.target); }
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("visible");
+            entry.target.querySelectorAll(".count").forEach(runCount);
+            obs.unobserve(entry.target);
           });
         }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
         reveals.forEach((el) => io.observe(el));
+        io.observe(stepsPath);
+        counters.forEach((el) => { el.textContent = "0" + (el.dataset.suffix || ""); });
       }
 
-      /* ---------- Testimonial carousel dots (mobile) ---------- */
+      /* ---------- Testimonial carousel (mobile) ---------- */
       const track = document.getElementById("t-track");
       const dotsWrap = document.getElementById("t-dots");
       const cards = Array.from(track.children);
+      let current = 0;
+      const goTo = (i) => {
+        const card = cards[(i + cards.length) % cards.length];
+        track.scrollTo({ left: card.offsetLeft - track.offsetLeft - (track.clientWidth - card.clientWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+      };
       const dots = cards.map((card, i) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "t-dot";
         b.setAttribute("aria-label", "Show testimonial " + (i + 1) + " of " + cards.length);
-        b.addEventListener("click", () => {
-          track.scrollTo({ left: card.offsetLeft - track.offsetLeft - (track.clientWidth - card.clientWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
-        });
+        b.addEventListener("click", () => goTo(i));
         dotsWrap.appendChild(b);
         return b;
       });
+      document.getElementById("t-prev").addEventListener("click", () => goTo(current - 1));
+      document.getElementById("t-next").addEventListener("click", () => goTo(current + 1));
       const updateDots = () => {
         const center = track.scrollLeft + track.clientWidth / 2;
-        let idx = 0, best = Infinity;
+        let best = Infinity;
         cards.forEach((c, i) => {
           const d = Math.abs(c.offsetLeft - track.offsetLeft + c.clientWidth / 2 - center);
-          if (d < best) { best = d; idx = i; }
+          if (d < best) { best = d; current = i; }
         });
-        dots.forEach((d, i) => d.setAttribute("aria-current", i === idx ? "true" : "false"));
+        dots.forEach((d, i) => d.setAttribute("aria-current", i === current ? "true" : "false"));
       };
       let raf;
       track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(updateDots); }, { passive: true });
       updateDots();
 
-      /* ---------- Enquiry form: validation + submit ---------- */
-      const form = document.getElementById("enquiry-form");
-      const alertBox = document.getElementById("form-alert");
-      const successBox = document.getElementById("form-success");
-      const submitBtn = document.getElementById("submit-btn");
-      const btnLabel = submitBtn.querySelector(".btn-label");
-      form.action = CONFIG.FORM_ACTION;
+      /* ---------- Savings goal calculator ---------- */
+      const $ = (id) => document.getElementById(id);
+      const calc = {
+        goal: $("calc-goal"), target: $("calc-target"), years: $("calc-years"), yearsOut: $("calc-years-out"),
+        saved: $("calc-saved"), rate: $("calc-rate"), monthly: $("calc-monthly"), sentence: $("calc-sentence"),
+        bar: $("calc-bar"), contrib: $("calc-contrib"), growth: $("calc-growth"), summary: $("calc-summary"),
+      };
+      const presets = {
+        education: { amount: 80000, years: 15 }, retirement: { amount: 500000, years: 25 },
+        emergency: { amount: 20000, years: 3 }, home: { amount: 100000, years: 7 },
+      };
+      let shownMonthly = 0;
+      const updateCalc = () => {
+        const T = Math.max(0, parseFloat(calc.target.value) || 0);
+        const S = Math.max(0, parseFloat(calc.saved.value) || 0);
+        const n = Number(calc.years.value), r = Number(calc.rate.value) / 100;
+        const i = r / 12, m = n * 12;
+        calc.yearsOut.textContent = n + (n === 1 ? " year" : " years");
+        const savedGrows = S * Math.pow(1 + i, m);
+        const need = T - savedGrows;
+        const monthly = need <= 0 ? 0 : (i === 0 ? need / m : need * i / (Math.pow(1 + i, m) - 1));
+        const putIn = S + monthly * m;
+        const total = need <= 0 ? savedGrows : T;
+        const growth = Math.max(0, total - putIn);
 
-      // Friendly validation rules: return an error message, or "" if valid.
+        tween(shownMonthly, monthly, 600, (v) => { calc.monthly.textContent = money(v); });
+        shownMonthly = monthly;
+        calc.contrib.textContent = money(putIn);
+        calc.growth.textContent = money(growth);
+        calc.bar.style.transform = "scaleX(" + (total > 0 ? Math.min(putIn / total, 1) : 1) + ")";
+        const goalName = calc.goal.options[calc.goal.selectedIndex].text.toLowerCase();
+        calc.sentence.textContent = T === 0
+          ? "Enter how much you'll need to see your monthly savings target."
+          : need <= 0
+            ? "Great news! Your current savings could already grow enough for " + goalName + "."
+            : "Save about " + money(monthly) + " a month for " + n + (n === 1 ? " year" : " years") + " to reach " + money(T) + " for " + goalName + ".";
+        calc.summary.value = calc.goal.value + ": target " + money(T) + " in " + n + " yrs, saved " + money(S) +
+          ", growth " + (r * 100) + "%, monthly " + money(monthly);
+      };
+      calc.goal.addEventListener("change", () => {
+        const p = presets[calc.goal.value];
+        if (p) { calc.target.value = p.amount; calc.years.value = p.years; }
+        updateCalc();
+      });
+      $("calc-form").addEventListener("input", updateCalc);
+      $("calc-form").addEventListener("submit", (e) => e.preventDefault());
+      updateCalc();
+
+      /* ---------- Forms: shared validation + submit ----------
+         Rules are keyed by field "name". Each field's error element is found via its
+         aria-describedby id. Honeypot "_gotcha": if filled, fake a success.          */
       const rules = {
         name: (v) => !v.trim() ? "Please tell us your name."
-                    : v.trim().length < 2 ? "That name looks a little short — could you check it?" : "",
-        email: (v) => !v.trim() ? "We'll need your email to get back to you."
+                    : v.trim().length < 2 ? "That name looks a little short. Could you check it?" : "",
+        first_name: (v) => !v.trim() ? "Please tell us your first name." : "",
+        email: (v) => !v.trim() ? "We'll need your email to send this to you."
                     : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "Please enter a valid email, like name@example.com." : "",
         phone: (v) => !v.trim() ? "Please add a phone number so we can call you."
                     : !/^\+?[\d\s()-]{7,20}$/.test(v.trim()) ? "Please enter a valid phone number (digits, spaces, + or - only)." : "",
@@ -874,71 +1744,107 @@
         message: (v) => v.length > 2000 ? "Please keep your message under 2,000 characters." : "",
         consent: (_, el) => !el.checked ? "Please tick the box so we're allowed to contact you." : "",
       };
-
-      const validateField = (el) => {
-        const rule = rules[el.name];
-        if (!rule) return true;
-        const msg = rule(el.value, el);
-        const errEl = document.getElementById(el.getAttribute("aria-describedby"));
-        errEl.textContent = msg;
-        if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
-        return !msg;
+      const isDemo = (url) => url.includes("YOUR_FORM_ID");
+      const send = async (action, form) => {
+        if (isDemo(action)) {
+          console.info("[" + form.id + "] Demo mode: set the endpoint in CONFIG to receive submissions.");
+          await new Promise((r) => setTimeout(r, 1200));
+          return;
+        }
+        const res = await fetch(action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error("Request failed with status " + res.status);
       };
 
-      const fields = Array.from(form.querySelectorAll("input, select, textarea")).filter((el) => rules[el.name]);
-      fields.forEach((el) => {
-        el.addEventListener("blur", () => { if (el.value || el.hasAttribute("aria-invalid")) validateField(el); });
-        el.addEventListener("input", () => { if (el.hasAttribute("aria-invalid")) validateField(el); });
-        el.addEventListener("change", () => validateField(el));
-      });
+      const setupForm = (form, action, onSuccess) => {
+        form.action = action;
+        const alertBox = form.querySelector(".form-alert");
+        const btn = form.querySelector("button[type=submit]");
+        const label = btn.querySelector(".btn-label");
+        const idleText = label.textContent;
+        const fields = Array.from(form.querySelectorAll("input, select, textarea"))
+          .filter((el) => rules[el.name] && !el.closest(".hp-field"));
 
-      const setLoading = (on) => {
-        submitBtn.classList.toggle("loading", on);
-        submitBtn.disabled = on;
-        submitBtn.setAttribute("aria-busy", String(on));
-        btnLabel.textContent = on ? "Sending…" : "Request my free consultation";
+        const validateField = (el) => {
+          const msg = rules[el.name](el.value, el);
+          const errEl = document.getElementById(el.getAttribute("aria-describedby"));
+          if (errEl) errEl.textContent = msg;
+          if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+          return !msg;
+        };
+        fields.forEach((el) => {
+          el.addEventListener("blur", () => { if (el.value || el.hasAttribute("aria-invalid")) validateField(el); });
+          el.addEventListener("input", () => { if (el.hasAttribute("aria-invalid")) validateField(el); });
+          el.addEventListener("change", () => validateField(el));
+        });
+        const setLoading = (on) => {
+          btn.classList.toggle("loading", on);
+          btn.disabled = on;
+          btn.setAttribute("aria-busy", String(on));
+          label.textContent = on ? "Sending…" : idleText;
+        };
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          alertBox.hidden = true;
+          const invalid = fields.filter((el) => !validateField(el));
+          if (invalid.length) { invalid[0].focus(); return; }
+          if (form.elements["_gotcha"].value) { onSuccess(); return; }
+
+          setLoading(true);
+          try {
+            await send(action, form);
+            form.reset();
+            onSuccess();
+          } catch (err) {
+            console.error(err);
+            alertBox.textContent = "Sorry, something went wrong. Please try again, or call us on the number at the bottom of the page.";
+            alertBox.hidden = false;
+          } finally {
+            setLoading(false);
+          }
+        });
       };
 
-      const showSuccess = () => {
+      const swapToSuccess = (form, successBox) => {
         form.hidden = true;
         successBox.hidden = false;
         successBox.focus();
       };
+      const markLead = () => store.set("fpa_lead", "1");
 
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        alertBox.hidden = true;
+      setupForm($("enquiry-form"), CONFIG.FORM_ACTION, () => { markLead(); swapToSuccess($("enquiry-form"), $("form-success")); });
+      setupForm($("guide-form"), CONFIG.LEAD_FORM_ACTION, () => {
+        markLead();
+        if (CONFIG.GUIDE_URL) { const dl = $("guide-download"); dl.href = CONFIG.GUIDE_URL; dl.hidden = false; }
+        swapToSuccess($("guide-form"), $("guide-success"));
+      });
+      setupForm($("calc-lead-form"), CONFIG.LEAD_FORM_ACTION, () => { markLead(); swapToSuccess($("calc-lead-form"), $("calc-success")); });
 
-        // Validate everything; focus the first problem.
-        const invalid = fields.filter((el) => !validateField(el));
-        if (invalid.length) { invalid[0].focus(); return; }
+      /* ---------- Exit-intent popup (desktop / fine pointer only) ---------- */
+      const popup = $("lead-popup");
+      const closePopup = () => popup.close();
+      $("popup-close").addEventListener("click", closePopup);
+      $("popup-skip").addEventListener("click", closePopup);
+      popup.addEventListener("click", (e) => { if (e.target === popup) closePopup(); }); // backdrop click
+      setupForm($("popup-form"), CONFIG.LEAD_FORM_ACTION, () => {
+        markLead();
+        swapToSuccess($("popup-form"), $("popup-success"));
+        $("popup-skip").hidden = true;
+        setTimeout(() => { if (popup.open) closePopup(); }, 3500);
+      });
 
-        // Honeypot: if filled, silently "succeed" without sending.
-        if (form.elements["_gotcha"].value) { showSuccess(); return; }
-
-        setLoading(true);
-        try {
-          if (CONFIG.FORM_ACTION.includes("YOUR_FORM_ID")) {
-            // Demo mode: no endpoint configured yet.
-            console.info("[Enquiry form] Demo mode: set CONFIG.FORM_ACTION to your real endpoint to receive submissions.");
-            await new Promise((r) => setTimeout(r, 1200));
-          } else {
-            const res = await fetch(CONFIG.FORM_ACTION, {
-              method: "POST",
-              body: new FormData(form),
-              headers: { Accept: "application/json" },
-            });
-            if (!res.ok) throw new Error("Request failed with status " + res.status);
-          }
-          form.reset();
-          showSuccess();
-        } catch (err) {
-          console.error(err);
-          alertBox.textContent = "Sorry, something went wrong sending your enquiry. Please try again, or call us on the number below.";
-          alertBox.hidden = false;
-        } finally {
-          setLoading(false);
-        }
+      const canPopup = () => {
+        if (typeof popup.showModal !== "function") return false;
+        if (!window.matchMedia("(pointer: fine) and (min-width: 860px)").matches) return false;
+        if (store.get("fpa_lead")) return false;
+        const last = Number(store.get("fpa_popup_seen") || 0);
+        return Date.now() - last > CONFIG.POPUP_DELAY_DAYS * 864e5;
+      };
+      const armedAt = Date.now() + 8000; // don't trigger in the first 8 seconds
+      document.addEventListener("mouseout", (e) => {
+        if (e.relatedTarget || e.clientY > 0 || Date.now() < armedAt || popup.open || !canPopup()) return;
+        store.set("fpa_popup_seen", String(Date.now()));
+        popup.showModal();
       });
     })();
   </script>
